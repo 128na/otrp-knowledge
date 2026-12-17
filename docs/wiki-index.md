@@ -2,7 +2,7 @@
 
 OTRP の仕様は [OTRP wiki](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home) にまとまっています。調べものはまず wiki から始めてください。
 
-下は 2026-11-14 時点の wiki のページです（分類は wiki の目次のとおり）。ページの増減は wiki の目次が正です。
+下は 2026-12-17 時点の wiki のページです（分類は wiki の目次のとおり。wiki の最後の更新は 2026-12-12）。ページの増減は wiki の目次が正です。
 
 ## ホーム・リリース情報
 
@@ -43,6 +43,7 @@ OTRP の仕様は [OTRP wiki](https://github.com/teamhimeh/simutrans/wiki/OTRP-H
 - [開発者向け: Feature Flag の利用について](https://github.com/teamhimeh/simutrans/wiki/%E9%96%8B%E7%99%BA%E8%80%85%E5%90%91%E3%81%91:-Feature-Flag%E3%81%AE%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
 - [MCP Server](https://github.com/teamhimeh/simutrans/wiki/MCP-Server)
 - [Squirrel API](https://teamhimeh.github.io/simutrans/otrp-squirrel-api/)
+- [起動ログについて](https://github.com/teamhimeh/simutrans/wiki/%E8%B5%B7%E5%8B%95%E3%83%AD%E3%82%B0%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)（2026-11-28 追加）
 
 ## アーカイブ（過去の仕様案など）
 
