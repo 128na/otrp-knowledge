@@ -186,8 +186,8 @@ v51 で保存したデータは、ネットワークモードとローカルモ�
 | v60_1_1（2026-09-05） | SDL3 ビルドに対応。Mac のみ配布 |
 | v63_3（2026-11-12） | macOS notarization support |
 
-- GitHub Actions の Mac ビルドは、#182 では static link を強制していた。v63_4 のビルドは static link ではなく、必要なライブラリ（SDL3・FreeType・libpng など）を `.app` の中に同梱する。Apple Silicon（arm64）向けで、Intel Mac 向けのビルドは無い。
-- #807 は Mac 版の署名・notarization の CI を追加した。v63_4 では、タグ（`v` で始まる）が `OTRP-KUTAv6` ブランチの履歴上にあるときと、そのブランチでの手動実行のときに署名・notarization した `.app` を作り、それ以外（PR、ほかのブランチ、履歴上に無いタグ）は従来どおり ad-hoc 署名の `.app` になる。notarization 済みの `.app` で xattr の手順が不要になるかは、コードでは確かめていない。wiki の OTRP-Home は、2026-12-12（コミット e40df40）に「macユーザーの皆さまへ」の項（xattr の手順）を削除した。削除の理由は wiki のコミットに書かれていない。notarization 対応（v63_3）で不要になったのだと推測できるが、実機では確かめていない。
+- v63_4 の Mac 版は、必要なライブラリ（SDL3・FreeType・libpng など）を `.app` の中に同梱する。Apple Silicon（arm64）向けで、Intel Mac 向けのビルドは無い。
+- v63_3 のリリースノートに「macOS notarization support」とある。notarization 済みの `.app` で xattr の手順が不要になるかは、実機では確かめていない。wiki の OTRP-Home は、2026-12-12 に xattr の手順の項を削除した。削除の理由は書かれていない（notarization 対応で不要になったという推測）。
 - 出典: [#182](https://github.com/teamhimeh/simutrans/pull/182)（2025-10-07 マージ）、[#716](https://github.com/teamhimeh/simutrans/pull/716)（2026-08-30 マージ）、[#807](https://github.com/teamhimeh/simutrans/pull/807)（2026-11-10 マージ）、[#808](https://github.com/teamhimeh/simutrans/pull/808)（2026-11-11 マージ）、リリース v40_1、v40_1_1、v46、v47_1、v55_10、v60_1_1、v63_3
 - 関連する wiki: [OTRP-Home](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home)（Mac の項は 2026-12-12 に削除。それまでは xattr の手順のみ）、[OTRP-Releases-(v31‐v35)](https://github.com/teamhimeh/simutrans/wiki/OTRP-Releases-(v31%E2%80%90v35))
 
@@ -195,7 +195,7 @@ v51 で保存したデータは、ネットワークモードとローカルモ�
 
 ### GitHub Actions の成果物名
 
-タグ付きコミット（例 v63_4）でビルドすると、成果物名にタグ名が付く（`sim-mac-OTRPv63_4.app`、`sim-linux-OTRPv63_4`、`sim-WinGDI64-OTRPv63_4.exe`、`sim-WinSDL3-OTRPv63_4.exe`）。Mac 版は、タグの push と手動実行（workflow_dispatch）でだけビルドされ、手動実行の成果物名は `sim-mac-OTRP_<ブランチ名>.app`（ブランチ名の `/` は `_` になる）。Pull Request では Ubuntu 版（`sim-linux-OTRP`）と Windows 版（GDI・SDL3）がビルドされ、Mac 版はビルドされない。
+配布物は、Windows 版（GDI・SDL3 の 2 種）、Linux 版、Mac 版（Apple Silicon のみ）。ファイル名にはタグ名が付く（`sim-mac-OTRPv63_4.app`、`sim-linux-OTRPv63_4`、`sim-WinGDI64-OTRPv63_4.exe`、`sim-WinSDL3-OTRPv63_4.exe`）。
 
 - 出典: [#207](https://github.com/teamhimeh/simutrans/pull/207)（2025-11-29 マージ）
 - 関連する wiki: 記載なし
