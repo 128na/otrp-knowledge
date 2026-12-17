@@ -2,6 +2,8 @@
 
 > この内容は、OTRP の PR とリリースノートの記述から拾い、OTRP v63_4 のソースコードと照らし合わせたものです（2026-11-21）。ゲームを動かしての確認はしていません。仕様は [OTRP wiki](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home) が正です。
 
+> v64 系（v63_5・v64・v64_1・v64_1_1）に合わせた追記・直しは、v64_1_1 のソースとリリースノートで 2026-12-17 に確かめました。該当の項にそう書いています。それ以外の項は、上のとおり v63_4 の時点の内容です。
+
 ツールの修飾キー（shift・ctrl）、ツール番号、`menuconf.tab` とキーバインド、各ウィンドウに足された小さな機能、クリップボードへのコピー機能をまとめる。
 
 ## ツールの修飾キー
@@ -36,10 +38,10 @@
 
 ### way・駅の建設時の修飾キー
 
-- ctrl を押して way を敷設すると、同じタイルを 2 回クリックして 1 マスだけの way を作れる（通常は作られない）。何もない平地・坂には孤立した way ができ、既存の way があるタイルでは 1 マスだけ置き換える。一方通行・停留所専用のモードのときは、既存の通行方向の設定を保つ。既存の道路には 1 マスの踏切も置ける。既存の道路が斜め・終端・分岐のときは踏切を置けない。（v58_0_2）
+- ctrl を押して way を敷設すると、同じタイルを 2 回クリックして 1 マスだけの way を作れる（通常は作られない）。ただし v64 以降は、既定ではこの建て方ができない（表示設定 `prohibit_one_tile_way` が true。解除は表示設定ウィンドウと、建設アイコンを Ctrl を押しながらクリックして開く設定ウィンドウ（「道路の設定」「敷設時の設定」）から。詳しくは[way の項](/spec/way)）。以下は解除したときの動き。何もない平地・坂には孤立した way ができ、既存の way があるタイルでは 1 マスだけ置き換える。一方通行・停留所専用のモードのときは、既存の通行方向の設定を保つ。既存の道路には 1 マスの踏切も置ける。既存の道路が斜め・終端・分岐のときは踏切を置けない。（v58_0_2）
 - shift を押しながら駅を設置すると、隣に駅があっても新しい駅として設置する（既存駅を上書きするときは新駅にならない）。shift+ctrl を同時に押すと、新しい駅を 1 つ作り、既存の駅が無いタイルはすべてその駅として建てる（離れた線路にも同じ駅を建てられる）。同じ駅かどうかの判定は、近くに複数の駅があるとき同じ高さのタイルを優先して調べるよう直された。（v55_6_1）
 - コードでは確かめていない。
-- 出典: [#660](https://github.com/teamhimeh/simutrans/pull/660)（2026-07-17 マージ）、[#553](https://github.com/teamhimeh/simutrans/pull/553)（2026-06-04 マージ）、リリース v58_0_2、v55_6_1
+- 出典: [#660](https://github.com/teamhimeh/simutrans/pull/660)（2026-07-17 マージ）、[#553](https://github.com/teamhimeh/simutrans/pull/553)（2026-06-04 マージ）、[#817](https://github.com/teamhimeh/simutrans/pull/817)（2026-11-23 マージ）、リリース v58_0_2、v55_6_1、v64
 - 関連する wiki: 記載なし
 
 ### 公共化・私有化ツール
@@ -100,6 +102,21 @@ wiki の「ツール定義」にある番号のうち、PR とリリースノー
 | `general_tool[53]` `[54]` | wiki の表では「ウェイ設定の変更」「ウェイオフセットの変更」。[53] は道路の追い越しモード（一方通行を含む）と道路のフラグ（市道化の回避など）だけを後から書き換え、[54] は車両オフセットだけを（道路以外の way も含めて）書き換える。他プレイヤーの道は変えられない（所有権のチェックあり） | [#487](https://github.com/teamhimeh/simutrans/pull/487)（2026-05-15 マージ） |
 | `general_tool[55]` | 市内建築物のみを撤去するツール（v55_10）。範囲選択は始点と終点が同じ高さのときだけ働き、駅のある建物や他社の建物は消えない | リリース v55_10 |
 | `general_tool[56]` | 橋脚の撤去（前の節）。PR #617 のテスト手順では橋脚撤去ツールが `[55]` と書かれているが、市内建築物撤去ツールが入る前の番号で、リリースノートと wiki は `[56]`（v63_4 でも `[56]`） | リリース v57_0_1 |
+| `general_tool[57]` | 分岐器の画像の固定（v64。`TOOL_SET_SWITCH_IMAGE`）。タイル情報ダイアログの選択肢から呼ばれ、引数は `"<waytype>,<選択>"`。スクリプトでは `tool_set_switch_image`。選択肢は[アドオン制作のページ](/tips/addon)の「固定した分岐器画像の選択」 | [#816](https://github.com/teamhimeh/simutrans/pull/816)（2026-11-23 マージ） |
+| `general_tool[58]` | 市役所の移転（v64_1。`TOOL_MOVE_CITYHALL`）。ゲーム内の名前は「市役所を移転」で、都市情報ウィンドウのボタンから選ぶ（`ja.OTRP.tab`）。マップをクリックした所が新しい市役所の左上のマスになる。元の場所をクリックすると建て直す。公共事業プレイヤーだけが使える（`simtool.cc` の `tool_move_cityhall_t`）。v64_1_1（#837）で、建築予定範囲のプレビューを足し、新しい道路を必須としなくなり、建てられない理由をメッセージに詳しく出し、移転前のタイルを空にするようにした。高さの余裕の確認は[way のページ](/spec/way)の「建物の上空の高さ制限」 | [#828](https://github.com/teamhimeh/simutrans/pull/828)（2026-12-04 マージ）、[#837](https://github.com/teamhimeh/simutrans/pull/837)（2026-12-10 マージ） |
+
+### 追加された dialog_tool
+
+wiki「ツール定義」が 2026-11-21 に足した番号（#814、v63_4）。ソースの `simmenu.h`（v64_1_1）の並びからも `[37]`〜`[40]` と数えて確かめた（2026-12-17）。これらは v63_4 以降で、第 4 引数に `waytype` を指定できる（wiki の記載）。
+
+| 番号 | 内容（wiki の名前） | 出典 |
+|---|---|---|
+| `dialog_tool[37]` | `DIALOG_EDIT_WAY`: 線路建設ウィンドウ | [#814](https://github.com/teamhimeh/simutrans/pull/814)（2026-11-21 マージ） |
+| `dialog_tool[38]` | `DIALOG_EDIT_WAYOBJ`: 架線建設ウィンドウ | 同上 |
+| `dialog_tool[39]` | `DIALOG_EDIT_HALT`: 駅建設ウィンドウ | 同上 |
+| `dialog_tool[40]` | `DIALOG_EDIT_ROADSIGN`: 信号・標識建設ウィンドウ | 同上 |
+
+- 産業建設ウィンドウと同じ作りのウィンドウで、線路・架線・駅・信号などを選んで建てられる（リリースノート v63_4）。建設ウィンドウの日付指定欄は、`prohibit_too_new` が有効なとき（公共事業を除く）隠れる（v64。`gui/extend_edit.cc`。[設定項目のページ](/tips/settings)）。
 
 ### 追加された simple_tool
 
@@ -206,8 +223,13 @@ wiki の「ツール定義」にある番号のうち、PR とリリースノー
 - ctrl+「編成をコピー」は、ゲーム内のクリップボードに加えて OS のクリップボードへ `vehicle[0]=<車両名>` の形式で車両一覧も入れる。編成名は含まれない。編成詳細ウィンドウの「編成をコピー」も、ctrl 併用で同じ書式になる（v55_6_1）。
 - 車庫内の全車両を売却するボタンがある。「車庫内総車両数表示」の隣にあり、編成として組まれた車両は売却されない。
 - 車両名の検索欄の入力値は保存され、フィルターは車庫ごとに保持される。
-- 鉄道車庫で路面電車の編成をコピーできない不具合は直った（v63_1_2）。
-- 出典: [#336](https://github.com/teamhimeh/simutrans/pull/336)（2026-02-06 マージ）、[#359](https://github.com/teamhimeh/simutrans/pull/359)（2026-02-11 マージ）、[#379](https://github.com/teamhimeh/simutrans/pull/379)（2026-02-18 マージ）、[#331](https://github.com/teamhimeh/simutrans/pull/331)（2026-01-31 マージ）、[#391](https://github.com/teamhimeh/simutrans/pull/391)（2026-02-23 マージ）、[#541](https://github.com/teamhimeh/simutrans/pull/541)（2026-05-28 マージ）、[#549](https://github.com/teamhimeh/simutrans/pull/549)（2026-05-31 マージ）
+- v64_1（#825）で、車庫ウィンドウの車両リストが変わった（PR 本文とソース `gui/depot_frame.cc`、2026-12-17。ゲームは動かしていない）:
+  - 1 画像あたりの領域を「Spacing:」で 1〜5 倍（`1x`〜`5x`）に広げられる。大きなサイズで作られたアドオンが、隣の車両と重ならずに見える。
+  - 「Direction:」で、車両画像の向きを 8 方向（S・SW・W・NW・N・NE・E・SE。既定は S）から選べる。
+  - 画像の種類のフィルター（Empty・Reverse・No_Electric・Reverse_No_Electric）で、空車画像や反転・パンタ下げの画像を見られる。積載の画像も確認できる（リリースノート）。
+  - これらのラベルは `ja.OTRP.tab` に訳が無く、英語のまま表示される（v64_1_1 で確認）。
+- 鉄道車庫で路面電車の編成をコピーできない不具合は直った（v63_1_2、#798）。路面軌道車庫で編成をコピーできない不具合も、v63_5（#819）で直った（詳しくは[路面電車を鉄道車庫で扱う](/spec/way)の項）。
+- 出典: [#336](https://github.com/teamhimeh/simutrans/pull/336)（2026-02-06 マージ）、[#359](https://github.com/teamhimeh/simutrans/pull/359)（2026-02-11 マージ）、[#379](https://github.com/teamhimeh/simutrans/pull/379)（2026-02-18 マージ）、[#331](https://github.com/teamhimeh/simutrans/pull/331)（2026-01-31 マージ）、[#391](https://github.com/teamhimeh/simutrans/pull/391)（2026-02-23 マージ）、[#541](https://github.com/teamhimeh/simutrans/pull/541)（2026-05-28 マージ）、[#798](https://github.com/teamhimeh/simutrans/pull/798)（2026-11-04）、[#819](https://github.com/teamhimeh/simutrans/pull/819)（2026-11-23 マージ）、[#825](https://github.com/teamhimeh/simutrans/pull/825)（2026-12-03 マージ）、[#549](https://github.com/teamhimeh/simutrans/pull/549)（2026-05-31 マージ）
 - 関連する wiki: 編成テンプレート機能について（車庫の ctrl+「編成をコピー」で `vehicle[n]=` 行をコピーする記述のみ）
 
 ## 一覧・記録・コピー機能

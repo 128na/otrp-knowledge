@@ -2,6 +2,8 @@
 
 > この内容は、OTRP の PR とリリースノートの記述から拾い、OTRP v63_4 のソースコードと照らし合わせたものです（2026-11-21）。ゲームを動かしての確認はしていません。仕様は [OTRP wiki](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home) が正です。
 
+> v64 系（v63_5・v64・v64_1・v64_1_1）に合わせた追記・直しは、v64_1_1 のソースとリリースノートで 2026-12-17 に確かめました。該当の項にそう書いています。それ以外の項は、上のとおり v63_4 の時点の内容です。
+
 simuconf.tab と「高度な設定」に OTRP が足した項目のうち、wiki の OTRP-Home の「設定項目」に載っていないものをまとめる。
 
 ## simuconf.tab で指定する描画オフセット・画像の向き
@@ -84,6 +86,16 @@ simuconf.tab で設定できる。キーは `driveleft_base_offset_<方角>`（�
 会社間送金で、セント単位の入力欄が増えた。`show_yen` が有効なときは非表示で、入力額をそのまま処理する。`show_yen` は高度な設定と simuconf.tab から編集できる（作者はデバッグ用と書く）。
 
 - 出典: [#709](https://github.com/teamhimeh/simutrans/pull/709)（2026-09-03 マージ）、リリース v60_1_1
+- 関連する wiki: 記載なし
+
+### 年代設定と未登場アドオンの建設（`prohibit_too_new`、v64）
+
+年代設定（timeline）が有効のとき、プレイヤー会社が未登場のアドオンを建設できるかを決める設定。
+
+- `simuconf.tab` と高度な設定の `prohibit_too_new`。既定は true（建設できない）。セーブデータに保存される（v64 形式。v63 以前のデータを読むときは true になる）。
+- リリースノートは「線路、架線、駅、信号その他」と書く。ソース（v64_1_1）で確かめたのは、way・橋・トンネルの建設ツールが、未登場のものを断ること（`simtool.cc` の `is_buildable_by_timeline`）と、建設ウィンドウ（`infra_edit` など）で、日付を指定する欄を隠すこと（`gui/extend_edit.cc`）。架線・駅・信号などのツール側の判定は、個別には確かめていない。
+- 公共事業プレイヤーは対象外で、年代設定を無視して建てられる。false にすると、way を含めて未登場のアドオンも建てられる（PR #817）。
+- 出典: [#817](https://github.com/teamhimeh/simutrans/pull/817)（2026-11-23 マージ）、リリース v64
 - 関連する wiki: 記載なし
 
 ### `electricity_multiplier`（未マージ・v63_4 には入っていない）

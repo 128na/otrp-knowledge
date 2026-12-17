@@ -2,6 +2,8 @@
 
 > この内容は、OTRP の PR とリリースノートの記述から拾い、OTRP v63_4 のソースコードと照らし合わせたものです（2026-11-21）。ゲームを動かしての確認はしていません。仕様は [OTRP wiki](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home) が正です。
 
+> v64 系（v63_5・v64・v64_1・v64_1_1）に合わせた追記・直しは、v64_1_1 のソースとリリースノート、wiki（2026-12-12 時点）で 2026-12-17 に確かめました。該当の項にそう書いています。
+
 本家（standard）のセーブデータ・pak・makeobj をどの版まで読めるか、OTRP のセーブを旧版形式で保存できるか、ネットワークゲームの互換性、要注意の版、配布バイナリの形態をまとめる。版ごとの変更の一覧は「リリースの早見表」を参照。
 
 ## 本家のセーブデータ・pak の読み込み
@@ -18,7 +20,7 @@
 
 - v51 のリリースノートに「保存はできません。一部情報は互換性が無いため失われます」とある。
 - 124.3.1 の読み込みでは、仕様が変わった一部の変数はデータを破棄するか OTRP 用のデータに変換する。動作確認は、産業・市あり、列車走行中の 124.3.1 データ。
-- v63_4 のソースでは、セーブデータの版が本家形式の 125.6 より新しいもの、または OTRP の版が v63 より新しいものは読み込まず、「互換性が無いため、ロードできません。」と表示する。この上限が本家のどの版に当たるかは、コードでは確かめていない。
+- ソースでは、セーブデータの版が本家形式の 125.6 より新しいもの、または OTRP の版が本体の版（v64_1_1 では 64）より新しいものは読み込まず、「互換性が無いため、ロードできません。」と表示する（`dataobj/loadsave.cc` の `rd_open`。v63_4 では上限が v63、v64 以降は v64。2026-12-17 に v63_4・v64_1_1 のソースで確認）。この上限が本家のどの版に当たるかは、コードでは確かめていない。OTRP の版の数字は、セーブ形式が変わるときだけ上がる（`simversion.h` の注記。v63_5・v64_1・v64_1_1 はセーブ形式が v64 のまま）。
 - 本家が保存した `settings.xml`（設定ファイル）は OTRP では読めず、起動時に削除される。
 - v51_1 から Windows 等でシステムフォントを読むため、`font` フォルダを無効にした Win11 でも起動できる（124.3.1 の環境のまま OTRP を起動できるようにするため）。指定のフォントが読めないときはシステムのフォント、それも無ければ内蔵フォントの順に試す。
 - v52_1 で、124.3.1 の既定の pakset インストール先（Windows は `C:\ProgramData\Simutrans`）の pakset も読める。
@@ -71,7 +73,13 @@
 OTRP のセーブを、少し前の版の形式で保存できる（v55_3）。保存時に選ぶ。
 
 - 戻せるのは v54 まで。v55 以降に追加された機能の情報は保存されない。
-- 選択肢は保存ウィンドウのコンボボックスにある（上から「v63 (現在のバージョン)」、v62〜v54、最後に standard 用の「Readable by standard.」）。
+- 選択肢は保存ウィンドウのコンボボックスにある（v64_1_1 では上から「v64 (現在のバージョン)」、v63〜v54、最後に standard 用の「Readable by standard.」。`gui/loadsave_frame.cc`、2026-12-17 に確認。表示は `ja.OTRP.tab` の「v%d (現在のバージョン)」。v63_4 までは先頭が「v63 (現在のバージョン)」）。
+- v64 形式で保存したデータは、v63 以前の OTRP では読めない（v63_4 のソースも、データの OTRP の版が本体より新しいと読み込みを断る）。v64 形式には次の変更が入る（v64_1_1 のソースの `get_OTRP_version()>=64` の分岐、2026-12-17 に確認）。v63 形式を選んで保存すれば、v63 以前でも読める形になる:
+  - way ごとに 1 バイト（固定した分岐器画像の選択。`weg.cc`）。分岐器の画像を何も固定していなくても入る（PR #816 の本文）。
+  - 貨物の種類の数を 1 バイトから 2 バイトに（駅の待機貨物の保存 `simhalt.cc`、編成一覧・駅一覧のフィルター `convoi_frame.cc`・`halt_list_frame.cc`）。貨物種類の上限を 1023 に広げたため（#779）。
+  - 設定 `prohibit_too_new`（`settings.cc`。v63 以前のデータを読むときは既定の true）。
+  - 表示設定の `prohibit_one_tile_way` と `always_allow_closed_diagonal`（#817）は、セーブデータには入らない。クライアントの設定ファイル（`settings.xml`。`env_t::rdwr`、`simmain.cc`）に、OTRP の版が 64 以上のとき書かれる。PR 本文も「savedata には保存されない」と書く。
+  - 上の分岐のどれが v63 形式での保存に影響するかは、保存の組み立て（`get_OTRP_version()` による出し分け）から読んだだけで、実際に v63 形式で保存して v63 で開く確認はしていない。
 - 抑止状態の編成がいる状態で v54 形式で保存するとデータが壊れる不具合があり、v55_6_1 で修正した。v54 形式で保存した場合、抑止の情報は破棄される（抑止中の編成は、旧版にもある別の状態に置き換えて保存される）。
 - v55_6_1 では、新しい版で作ったマップを終了したあと、古い版を起動する、または古い版でセーブデータをロードすると fatal error になる問題も修正した。新しい版のセーブデータを開こうとすると、クラッシュせず「互換性が無いため、ロードできません。」の警告が出て読み込まれない。新しい版の `settings.xml` はスキップされ、既定値で起動する。作者が linux SDL2 版で確認している。
 - 出典: [#535](https://github.com/teamhimeh/simutrans/pull/535)（2026-05-28 マージ）、[#559](https://github.com/teamhimeh/simutrans/pull/559)（2026-06-02 マージ）、[#560](https://github.com/teamhimeh/simutrans/pull/560)（2026-06-06 マージ）、リリース v55_3、v55_6_1
@@ -131,7 +139,16 @@ v51 で保存したデータは、ネットワークモードとローカルモ�
 
 - OTRP の版が違う相手との接続: v47 で、NS で OTRP のバージョン違いを警告する機能が入った。あわせてリビジョン番号を OTRP のバージョンにした。v63_4 では、サーバー一覧の「リビジョン:」が自分の版と違うと赤く表示され、「ゲームに参加」ボタンが押せなくなる（相手のリビジョンが不明のときは一致とみなす）。
 - 道路の属性「建物を接道しない」（v46）を追加したとき、PR 本文に「セーブデータ互換性は major version up 不要（既存変数の空きビットを使うため）。NS 互換性は下位バージョンと互換性なし」とある。
-- 道路・線路などの建設ツールを `default_param`（`"way_name,overtaking_mode,street_flag,height_offset,vehicle_offset,allow_closed_diagonal"` の形式。最後の項目は省略でき、省略すると `allow_closed_diagonal` はオフ）で渡すようにした（リリース v55_0_3 の「API 関連」に #486 が載っている）。ネットワークパケットの形式が変わり、異なる版の間では接続できない（PR 本文）。
+- 道路・線路などの建設ツールを `default_param` で渡すようにした（リリース v55_0_3 の「API 関連」に #486 が載っている）。ネットワークパケットの形式が変わり、異なる版の間では接続できない（PR 本文）。項目は版とともに増えている（`simtool.cc` の `tool_build_way_t::get_default_param` と `init`。v63_4・v64・v64_1_1 のタグのソースで 2026-12-17 に確認）:
+
+  | 版 | 項目数 | 形式 |
+  |---|---|---|
+  | v63_4 まで | 6 | `"way_name,overtaking_mode,street_flag,height_offset,vehicle_offset,allow_closed_diagonal"`（最後の項目は省略でき、省略すると `allow_closed_diagonal` はオフ） |
+  | v64 | 7 | 末尾に `prohibit_one_tile_way`（#817） |
+  | v64_1・v64_1_1 | 8 | 末尾に `keep_height`（高架の「高さを維持」。#826） |
+
+  - 読む側（`init`）は、前の 4 項目があれば読み、足りない末尾の項目は古い形式として既定の値（斜めの併設はオフ、1 マス way は許可、高架は地面に沿う）にする。`prohibit_one_tile_way` は、建設ツールを送るクライアントの表示設定を載せて、全クライアントが同じ建設結果になるようにするためのもの（`simtool.h` のコメント）。
+  - 版違いの相手とそもそもつながらないのは、項目の増減のためではなく、サーバー一覧のリビジョンの食い違いで参加できなくなるため（上の項）。項目の増減で版違いの接続の挙動が実際にどう変わるかは、ネットワークでは確かめていない。
 - v62_1: `-net` 引数でサーバーに接続するときに pakset の比較をしないでアクセスできた不具合を修正した。異なる pakset でのアクセスを禁止できる。
 - 会社数 63 社（v59_0_2）では、ネットワークモードで 16 番目以降の会社がある状態では、古い版の形式を選んでも現在の形式で保存される（上の節を参照）。
 - 出典: [#186](https://github.com/teamhimeh/simutrans/pull/186)（2025-10-21 マージ）、[#202](https://github.com/teamhimeh/simutrans/pull/202)（2025-11-21 マージ）、[#486](https://github.com/teamhimeh/simutrans/pull/486)（2026-05-04 マージ）、[#755](https://github.com/teamhimeh/simutrans/pull/755)（2026-10-09 マージ）、リリース v46、v47、v59_0_2、v62_1
@@ -165,16 +182,16 @@ v51 で保存したデータは、ネットワークモードとローカルモ�
 | v40_1_1（2024-10-05） | x86_64・arm64 両対応でライブラリを static link した生の実行ファイル。Homebrew によるライブラリのインストールは不要。App bundle にすると Sequoia で起動不能になるため |
 | v46（2025-10-25）以降 | Mac 版は Apple Silicon Mac でのみ動作 |
 | v47_1 | 権限を修正 |
-| v55_10（2026-06-30） | `.app` bundle 形式に戻る。初回のみ `xattr -dr com.apple.quarantine <app>` を実行 |
+| v55_10（2026-06-30） | `.app` bundle 形式に戻る。初回のみ `xattr -dr com.apple.quarantine <app>` を実行（リリースノートと、当時の wiki の OTRP-Home の記載） |
 | v60_1_1（2026-09-05） | SDL3 ビルドに対応。Mac のみ配布 |
 | v63_3（2026-11-12） | macOS notarization support |
 
 - GitHub Actions の Mac ビルドは、#182 では static link を強制していた。v63_4 のビルドは static link ではなく、必要なライブラリ（SDL3・FreeType・libpng など）を `.app` の中に同梱する。Apple Silicon（arm64）向けで、Intel Mac 向けのビルドは無い。
-- #807 は Mac 版の署名・notarization の CI を追加した。v63_4 では、タグ（`v` で始まる）が `OTRP-KUTAv6` ブランチの履歴上にあるときと、そのブランチでの手動実行のときに署名・notarization した `.app` を作り、それ以外（PR、ほかのブランチ、履歴上に無いタグ）は従来どおり ad-hoc 署名の `.app` になる。notarization 済みの `.app` で xattr の手順が不要になるかは、コードでは確かめていない。
+- #807 は Mac 版の署名・notarization の CI を追加した。v63_4 では、タグ（`v` で始まる）が `OTRP-KUTAv6` ブランチの履歴上にあるときと、そのブランチでの手動実行のときに署名・notarization した `.app` を作り、それ以外（PR、ほかのブランチ、履歴上に無いタグ）は従来どおり ad-hoc 署名の `.app` になる。notarization 済みの `.app` で xattr の手順が不要になるかは、コードでは確かめていない。wiki の OTRP-Home は、2026-12-12（コミット e40df40）に「macユーザーの皆さまへ」の項（xattr の手順）を削除した。削除の理由は wiki のコミットに書かれていない。notarization 対応（v63_3）で不要になったのだと推測できるが、実機では確かめていない。
 - 出典: [#182](https://github.com/teamhimeh/simutrans/pull/182)（2025-10-07 マージ）、[#716](https://github.com/teamhimeh/simutrans/pull/716)（2026-08-30 マージ）、[#807](https://github.com/teamhimeh/simutrans/pull/807)（2026-11-10 マージ）、[#808](https://github.com/teamhimeh/simutrans/pull/808)（2026-11-11 マージ）、リリース v40_1、v40_1_1、v46、v47_1、v55_10、v60_1_1、v63_3
-- 関連する wiki: [OTRP-Home](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home)（xattr の手順のみ）、[OTRP-Releases-(v31‐v35)](https://github.com/teamhimeh/simutrans/wiki/OTRP-Releases-(v31%E2%80%90v35))
+- 関連する wiki: [OTRP-Home](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home)（Mac の項は 2026-12-12 に削除。それまでは xattr の手順のみ）、[OTRP-Releases-(v31‐v35)](https://github.com/teamhimeh/simutrans/wiki/OTRP-Releases-(v31%E2%80%90v35))
 
-**wiki との違い:** OTRP-Releases-(v31‐v35)（v33_2_2）は「Universal binary、Homebrew でのライブラリのインストールが必要」と書く。v40_1_1（2024-10-05）以降は Homebrew 不要の静的リンク版になり、v46 以降は Apple Silicon 専用になった。OTRP-Home の Mac の項は xattr の手順だけで、Apple Silicon 専用であることは書かれていない。
+**wiki との違い:** OTRP-Releases-(v31‐v35)（v33_2_2）は「Universal binary、Homebrew でのライブラリのインストールが必要」と書く。v40_1_1（2024-10-05）以降は Homebrew 不要の静的リンク版になり、v46 以降は Apple Silicon 専用になった。OTRP-Home の Mac の項は、2026-12-12 の前は xattr の手順だけで、Apple Silicon 専用であることは書かれていなかった（その項は削除され、2026-12-17 の時点では wiki に Mac の項は無い）。
 
 ### GitHub Actions の成果物名
 
