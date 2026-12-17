@@ -164,15 +164,7 @@ wiki の「船の増解結」にある親子決め・`[CT]` の説明に加え�
 
 ### 自動反転（reverse_by_default）をスケジュール単位で設定できる（v51 以降）
 
-マップ単位の `reverse_by_default` に加えて、スケジュール（編成）単位でも自動反転を設定できる（スケジュールの「折り返し時に自動で反転」(Reverse by Default)）。ネットワークゲームでの利用を想定している。
-
-- マップ側の `reverse_by_default` が OFF のときだけ有効。
-- 列車系のみ有効（自動車・船・飛行機では使えない）。
-- スケジュール全体のフラグとして保持される。
-- マップ単位の自動反転の ON/OFF はゲームの設定にあり、simuconf.tab の `reverse_by_default` からも読み込める。スケジュール変更や「次の駅へ」ボタンを押したときの折り返しにも適用される（v50、#241）。
-- v55_9 で、スケジュールを開き直したときに `reverse_by_default` のチェックが復元されない不具合が直った。
-- 出典: [#328](https://github.com/teamhimeh/simutrans/pull/328)（2026-01-31 マージ）、[#241](https://github.com/teamhimeh/simutrans/pull/241)（2026-01-03）、リリース v50、v51、v55_9
-- 関連する wiki: [編成反転機能-連結親子関係反転機能-reverse-convoy---reverse-convoy-coupling](https://github.com/teamhimeh/simutrans/wiki/%E7%B7%A8%E6%88%90%E5%8F%8D%E8%BB%A2%E6%A9%9F%E8%83%BD-%E9%80%A3%E7%B5%90%E8%A6%AA%E5%AD%90%E9%96%A2%E4%BF%82%E5%8F%8D%E8%BB%A2%E6%A9%9F%E8%83%BD-reverse-convoy---reverse-convoy-coupling)（マップ設定のみ。スケジュール単位は記載なし）
+マップ単位の `reverse_by_default` に加えて、スケジュール単位でも自動反転を設定できる（v51）。条件と対象は[スケジュールのページ](/spec/schedule)の「スケジュール単位の自動反転」。
 
 ### 編成情報ウィンドウに連結順序反転ボタン（v52_1）
 
@@ -277,14 +269,7 @@ wiki の「船の増解結」にある親子決め・`[CT]` の説明に加え�
 
 ### 路面電車を鉄道車庫で扱う
 
-「路面電車を表示」ボタンで、tram の車両を鉄道車庫に表示できる。編成の組成、スケジュールと路線の設定、出発、格納、連結ができる（v53）。
-
-- 同一編成内に tram と鉄道の車両を混ぜることはできない。同じ会社同士であれば、tram の編成と鉄道の編成を、連結したまま鉄道車庫に入出庫できる。
-- 路面電車と鉄道で、路線の発車枠を共有できる（v53 で発車枠のセーブデータ型を変更したため）。
-- 連結の不完全な編成を組成する「連結の不完全な編成を許可」(allow invalid convoy、v54) でも、tram と鉄道の連結だけは無視できない。この機能は甲種輸送・陸送などの再現用で、作者は「実用性はほぼ皆無」と書いている。
-- コードでは確かめていない。
-- 出典: [#425](https://github.com/teamhimeh/simutrans/pull/425)（2026-03-29 マージ）、[#450](https://github.com/teamhimeh/simutrans/pull/450)（2026-04-04）、[#451](https://github.com/teamhimeh/simutrans/pull/451)（2026-04-21）、リリース v53、v54_0_1
-- 関連する wiki: [OTRP-Home](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home)（1 行のみ。混結不可・同一会社の条件・発車枠の共有は記載なし）
+「路面電車を表示」ボタンで、tram の車両を鉄道車庫に表示できる（v53）。同一会社なら、tram の編成と鉄道の編成を連結したまま入出庫できる。1 つの編成の中に tram と鉄道の車両を混ぜることはできない。詳しくは[路線・way のページ](/spec/way)の「路面電車を鉄道車庫で扱う」。
 
 ### 向きが 1 種類の車庫の例外
 

@@ -94,10 +94,7 @@ wiki の OTRP-Home は、公共化ツールを shift で使うと「現在有効
 - 海上は、別に有効範囲を定義できる。
 - waytype の設定が無い駅舎は、有効範囲がデフォルト値のまま。
 - 徒歩連絡は、両方の駅が互いの有効範囲内に入っているときだけ有効になる。
-- 設定項目は `simuconf.tab` と高度な設定にある。`station_coverage` が全体のデフォルト値で、これを書くと下の各項目もすべて同じ値になる。そのうえで次の項目で個別に上書きできる（0〜64）。
-  - `station_coverage[road]`（道路）、`station_coverage[track]`（鉄道）、`station_coverage[water]`（運河・港の地上部分）、`station_coverage[monorail_track]`、`station_coverage[maglev_track]`、`station_coverage[tram_track]`、`station_coverage[narrowgauge_track]`、`station_coverage[air]`（空港）。
-  - `station_coverage_water`: 海上のタイルの有効範囲（川は含まない）。
-- 高度な設定には、waytype ごとの欄と海上の欄のすべてを `station_coverage` の値にそろえる「change all」ボタンがある（#800、2026-11-04 マージ）。
+- 設定のキー（`station_coverage[road]` など、海上用の `station_coverage_water`）と「change all」ボタンは、[設定項目](/tips/settings)の「駅の有効範囲」にある。`station_coverage[water]` は運河・港の地上部分、`station_coverage_water` は海上のタイル（川は含まない）の有効範囲。
 - 保存データには OTRP v63 から waytype ごとの値が入る。それより古いセーブは、すべて `station_coverage` と同じ値で読み込まれる。
 
 **wiki との違い:** wiki の「所要時間ベース旅客経路探索について」は、徒歩連絡を「2 つの駅の集客範囲が互いに被っている場合」に有効とだけ書く。waytype ごとに範囲が変わった後の判定は、この PR の記述（互いの有効範囲内に入ること）が新しい。
@@ -121,9 +118,9 @@ wiki の OTRP-Home は、公共化ツールを shift で使うと「現在有効
 
 斜めタイル・勾配タイルの停留所は wiki に専用ページがある。次は wiki に無い補足。
 
-- 1 マスだけの斜めタイル停留所のホーム長は、斜めタイルの半分から 1 マス分（1 倍）になった（v50_5、停車位置は変わらない）。
+- 1 マスだけの斜めタイル停留所のホーム長は、斜めタイルの半分から 1 マス分（1 倍）になった（v50_5、停車位置は変わらない。リリースノートは「従来の 2 倍」と書く）。
   - **wiki との違い:** wiki は v33_2 時点の暫定仕様として「端のタイルが斜めタイルなら有効長は半分（5.65625）」と書く。1 マスの停留所についてはこの変更が新しい。複数マスの停留所では、端のタイルが斜めタイルのとき、その端のタイルの有効長は今も半分として数える（wiki のとおり）。
-- 孤立した 1 マスの坂道 way にも駅を設置でき、設置後に way を延伸できる（v58_0_2）。
+- 孤立した 1 マスの坂道 way にも駅を設置でき、設置後に way を延伸できる（v58_0_2）。あわせて、勾配設置ツールを範囲指定で使えるようになった（v58_0_2）。
 - 勾配タイル停留所は、橋の地平側・ランプ側の両方に設置できる。橋を壊すとランプ部も撤去される。
 - 2 つの異なる斜めタイル way が共存するタイルにも駅を設置できる（v63_0_1）。片方の way の駅が隣のタイルと接続せず有効長 1 マスになる場合、その側のホームは表示されない。
 - 勾配タイル停留所で、隣のホームの向きが設置時に反映されない点は、#607 のチェックリストで未対応のまま残っている。
@@ -252,17 +249,9 @@ wiki の OTRP-Home は、公共化ツールを shift で使うと「現在有効
 
 ### サーバー一覧（`servers.tab`）とクライアント一覧
 
-- `servers.tab`（v54_0_1、[#442](https://github.com/teamhimeh/simutrans/pull/442)、2026-04-11 マージ）: 各 pak フォルダの `config` フォルダに置くと、その pakset からアクセスできるサーバーを記録でき、サーバー一覧に表示される。書式は `display_name = address[:port]`（`#` で始まる行はコメント）。
-
-  ```
-  # Lines starting with # are comments
-  My Japan Server = myserver.example.com:13353
-  Local Test     = 192.168.1.1
-  ```
-
-- 直前の接続先の記録（[#758](https://github.com/teamhimeh/simutrans/pull/758)、2026-10-22 マージ）: 議論の途中で、入力欄の内容を保存する案から、`servers.tab` を接続画面から編集する案に変わったが、最終版では、接続画面の「参加するサーバーを入力」欄の内容を、画面を閉じるときに `servers.tab` の末尾へ `# last_server = <アドレス>` というコメント行として書き込み、次に開いたときに欄へ戻す形になっている。リストに追加・削除するボタンは無い。`servers.tab` のほかの行は保持される。起動オプションの `-ip` で接続先を指定したときは、そちらが優先される。リリース v62_4_1 の「直前に接続したサーバー情報を記録可能に」はこの動き。
+- `servers.tab`（サーバー一覧のファイル。v54_0_1。直前の接続先の記録は v62_4_1）の書式と置き場所は、[設定項目](/tips/settings)の「`servers.tab`」にある。
 - クライアント一覧（v58_2、[#676](https://github.com/teamhimeh/simutrans/pull/676)、2026-07-23 マージ）: サーバー情報ウィンドウに、接続中のプレイヤーのニックネームの一覧を表示する。サーバー側でも表示される。
-- pakset の照合（v62_1、[#755](https://github.com/teamhimeh/simutrans/pull/755)、2026-10-09 マージ）: `-load net:` でサーバーに接続したときに pakset（アドオン）をチェックし、異なる pakset での接続を禁止できる。リリースノートは `-net` 引数での接続でも pakset の比較が行われなかった不具合の修正と書いている。
+- pakset の照合（v62_1、[#755](https://github.com/teamhimeh/simutrans/pull/755)、2026-10-09 マージ）: `-load net:` でサーバーに接続したときの pakset のチェックは、[設定項目](/tips/settings)の「`servers.tab`」にもある。リリースノートは `-net` 引数での接続でも pakset の比較が行われなかった不具合の修正と書いている。
 - v47: NS で OTRP のバージョンが違うときに警告を表示する（リリースノートの記述）。v63_4 では、サーバー一覧の「リビジョン:」が自分の版と違うと赤く表示され、「ゲームに参加」が押せなくなる（相手のリビジョンが不明のときは一致とみなす）。
 
 - 出典: #442、#758、#676、#755、リリース v47、v54_0_1、v58_2、v62_1、v62_4_1
@@ -320,7 +309,7 @@ wiki の OTRP-Home は、公共化ツールを shift で使うと「現在有効
 
 ### 維持費の倍率と、運行費の扱い
 
-- 維持費に倍率を設定できる（v61_0_2、[#724](https://github.com/teamhimeh/simutrans/pull/724)、2026-09-09 マージ）。1 か月の長さを変えたときなどの、経営難易度の微調整用。高度な設定と `simuconf.tab` で、`maintenance_cost_multiplier_way`（線路・道路などの維持費）、`maintenance_cost_multiplier_overhead`（架線の維持費）、`running_cost_multiplier_vehicle`（車両の運行費）を、それぞれ % で指定する（1〜250、既定 100）。信号・標識や駅舎の維持費にはかからない。
+- 維持費に倍率を設定できる（v61_0_2、[#724](https://github.com/teamhimeh/simutrans/pull/724)）。キー名と範囲は[設定項目](/tips/settings)の「電気の単価・積雪高度・維持費の倍率」。信号・標識や駅舎の維持費にはかからない。
 - 高度な設定で運行費を加算・減額しているとき、車両・編成ウィンドウの運行費の表示にも反映される（v62_0_3、[#746](https://github.com/teamhimeh/simutrans/pull/746)、2026-09-22 マージ）。
 - 先頭車両が走行中の先頭として扱われていないときは、編成の運行費を加算しない（2026-03-14 マージの [#420](https://github.com/teamhimeh/simutrans/pull/420)）。駅発車時の車両の再配置や折り返しのときに、運行費が不正に加算されていた不具合が解消される。
 

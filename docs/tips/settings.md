@@ -65,8 +65,8 @@ simuconf.tab で設定できる。キーは `driveleft_base_offset_<方角>`（�
 | 冬季の積雪高度 | `winter_snowline`（既定 7。高度な設定での表示名は「積雪高度」） | 高度な設定のみ（simuconf.tab からは読まない） | [#300](https://github.com/teamhimeh/simutrans/pull/300)（2026-01-24 マージ）、v50_4 |
 | 維持費の倍率 | `maintenance_cost_multiplier_way`（線路・道路）、`maintenance_cost_multiplier_overhead`（架線）、`running_cost_multiplier_vehicle`（車両の運行費）。いずれも 1〜250、既定 100 | 高度な設定・simuconf.tab | [#724](https://github.com/teamhimeh/simutrans/pull/724)（2026-09-09 マージ）、v61_0_2 |
 
-- 維持費の倍率は、1 か月の長さを変えたときなどに経営の難易度を調整する用途。信号・道路標識の維持費には掛からない。
-- 車両・編成の運行費は、加算・減額を高度な設定で行っている場合に、表示額も変わるようになった（[#746](https://github.com/teamhimeh/simutrans/pull/746)、2026-09-22 マージ、v62_0_3）。
+- 維持費の倍率は、1 か月の長さを変えたときなどに経営の難易度を調整する用途。信号・道路標識や駅舎の維持費には掛からない。
+- 運行費の扱いの変更は、[停留所・会社間のネットワーク](/spec/halt-company-network)の「維持費の倍率と、運行費の扱い」にある。
 
 - 関連する wiki: 記載なし
 
@@ -149,7 +149,7 @@ simuconf.tab で設定できる。キーは `driveleft_base_offset_<方角>`（�
 ### 駅の有効範囲（`station_coverage`）
 
 - v41_1: 高度な設定の `station_coverage` の上限を 127 にした。v63_4 では、高度な設定の `station_coverage` は 1〜64、simuconf.tab は 0〜64 の範囲になっている。既定は 2。
-- v63_0_1: 駅の有効範囲を waytype ごとに設定できる（[#791](https://github.com/teamhimeh/simutrans/pull/791)）。キーは `station_coverage[road]`・`station_coverage[track]`・`station_coverage[water]`・`station_coverage[monorail_track]`・`station_coverage[maglev_track]`・`station_coverage[tram_track]`・`station_coverage[narrowgauge_track]`・`station_coverage[air]` と、海上用の `station_coverage_water`（いずれも 0〜64）。`station_coverage` を書くと全部の既定値になり、個別のキーがあればそちらが優先される。セーブデータには OTRP バージョン 63 以上で保存される。
+- v63_0_1: 駅の有効範囲を waytype ごとに設定できる（[#791](https://github.com/teamhimeh/simutrans/pull/791)）。キーは `station_coverage[road]`・`station_coverage[track]`・`station_coverage[water]`・`station_coverage[monorail_track]`・`station_coverage[maglev_track]`・`station_coverage[tram_track]`・`station_coverage[narrowgauge_track]`・`station_coverage[air]` と、海上用の `station_coverage_water`（いずれも 0〜64。`station_coverage[water]` は運河・港の地上部分、`station_coverage_water` は海上のタイルで川は含まない）。`station_coverage` を書くと全部の既定値になり、個別のキーがあればそちらが優先される。セーブデータには OTRP バージョン 63 以上で保存される。
 - v63_1_2: 高度な設定に「change all」ボタンを追加（[#800](https://github.com/teamhimeh/simutrans/pull/800)、2026-11-04 マージ）。`station_coverage` の値を、各 waytype の欄と海上の欄すべてに一括で入れる。
 
 - 関連する wiki: 記載なし
@@ -210,10 +210,7 @@ ON のときはゲームをリロードすると全産業がつながるので�
 
 ### 他社駅の上に高架線を引く（`allow_elevated_way_over_others_halt`）
 
-他社の駅の上に高架線を引けるモードで、高度な設定の「他社駅直上に高架線を建設可」から切り替える。セーブデータに保存される（v57 未満のセーブは OFF 扱い）。既定は OFF。simuconf.tab からも同じキーで設定できる（雛形には載っていない）。
-
-- 出典: [#606](https://github.com/teamhimeh/simutrans/pull/606)（2026-07-11 マージ）、リリース v57_0_1
-- 関連する wiki: 記載なし
+キーは `allow_elevated_way_over_others_halt`（高度な設定の「他社駅直上に高架線を建設可」。既定は OFF）。詳しくは[停留所・会社間のネットワーク](/spec/halt-company-network)の「他社の駅の上に高架線を引く設定」。
 
 ### `servers.tab`（サーバー一覧）
 
@@ -226,8 +223,8 @@ My Japan Server = myserver.example.com:13353
 Local Test     = 192.168.1.1
 ```
 
-- 接続画面のアドレス入力欄の内容は、閉じるときに `servers.tab` の末尾の `# last_server = 接続先` に保存され、開くと復元される。保存済みの接続先やコメントは保持される。復元だけでは接続・問い合わせはしない。
-- `-load net:` で接続したときに pakset のチェックを行い、異なる pakset でのアクセスを禁止できる。
+- 接続画面のアドレス入力欄の内容は、閉じるときに `servers.tab` の末尾の `# last_server = 接続先` に保存され、開くと復元される。保存済みの接続先やコメントは保持される。復元だけでは接続・問い合わせはしない。リストに追加・削除するボタンは無い。起動オプションの `-ip` で接続先を指定したときは、そちらが優先される。
+- `-load net:` で接続したときに pakset のチェックを行い、異なる pakset でのアクセスを禁止できる（v62_1）。
 
 - 出典: [#442](https://github.com/teamhimeh/simutrans/pull/442)（2026-04-11 マージ）、[#758](https://github.com/teamhimeh/simutrans/pull/758)（2026-10-22 マージ）、[#755](https://github.com/teamhimeh/simutrans/pull/755)（2026-10-09 マージ）、リリース v54_0_1、v62_4_1
 - 関連する wiki: 記載なし
