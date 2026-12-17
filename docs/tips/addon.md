@@ -1,5 +1,7 @@
 # アドオン制作
 
+> dat のキーの項（信号・建物・産業・way と橋）は、本家の `*_writer.cc` を、各項に書いたタグと日付で読んで確かめた。
+
 > この内容は、OTRP の PR とリリースノートの記述から拾い、OTRP v63_4 のソースコードと照らし合わせたものです（2026-11-21）。ゲームを動かしての確認はしていません。仕様は [OTRP wiki](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home) が正です。
 
 > v64 系（v63_5・v64・v64_1・v64_1_1）に合わせた追記・直しは、v64_1_1 のソースとリリースノートで 2026-12-17 に確かめました。該当の項にそう書いています。それ以外の項は、上のとおり v63_4 の時点の内容です。
@@ -96,7 +98,7 @@ v55_0_3（#494）で、車両長が 16 を超えても安全に運行できる�
 - 設定の場所は「高度な設定」と simuconf.tab。simuconf.tab のキー名は、信号が `signal_reverse_front_back`、道路標識が `roadsign_reverse_front_back`（どちらも 0 か 1、既定は 0）。
 - 前面用の画像を明示していない信号・標識すべての Front/Back を一括で入れ替える。右側通行用と左側通行用の信号を共存させることはできない。道路標識の設定は、状態が切り替わる道路の交通信号機には効かない。
 - dat の `no_foreground=1`（背景側だけに描く）のアドオンは、この設定に関係なく常に背景側に描く。
-- 画像の前後を dat で明示している信号・標識（前面用の画像を持ち、1 つの向きだけを示すもの。読み込み側のコメントでの呼び名は `frontimage` で、dat のキー名はこのソースの makeobj 書き出し部分からは分からない）は、この設定で入れ替えない。
+- 画像の前後を dat で明示している信号・標識（前面用の画像を持ち、1 つの向きだけを示すもの。読み込み側のコメントでの呼び名は `frontimage`）は、この設定で入れ替えない。前面用の画像の dat のキーは、次の項に書いた。
 
 - 出典: [#490](https://github.com/teamhimeh/simutrans/pull/490)（2026-05-10 マージ）、リリース v55_0_3
 - 関連する wiki: 記載なし
@@ -109,7 +111,25 @@ makeobj 60.12 で追加された斜め方向の信号画像を使えるように
 - 直角のカーブのタイルでは従来どおり通常用の画像、直線のタイルでは直線用の画像を使う。
 - 斜め画像を持たない信号アドオンは、斜めのタイルでも通常の画像で表示される。
 - 信号アドオンの読み込み側には、通常の画像のほかに、斜め用・前面用・前面斜め用、および左側通行用のそれぞれの画像リスト（計 7 種）が任意で付く。斜め用のリストは、1 つの向きにつき、その向きが現れうる 2 種類のカーブごとに 1 枚ずつ（通常の 2 倍）の画像を持つ。足りない画像は、より一般的な画像に順に切り替わる。
-- dat のキー名は、ソースの makeobj 書き出し部分（60.5 相当で、これらを書く処理が無い）からは分からない。前面用の画像が `frontimage` と呼ばれることだけが、読み込み側のコメントから分かる。
+
+**dat のキー（本家 125.0 以降の makeobj。2026-12-17 に確かめた）:** 本家の `roadsign_writer.cc` は、通常の画像（`image[…]`）のあとに、次の 7 種の任意の画像リストを書く。本家の変更は 2026-08-28 のコミット `7d212b8ace`（「diagonal, front and drive-on-left image lists」）で、タグ 125.0 と 125.0.1 に入っている。124.5 の `roadsign_writer.cc` には無い。
+
+| リスト | dat のキー | 枚数の決まり |
+|---|---|---|
+| 斜め | `diagonal[n]` または `diagonal[n][0]` | 通常の画像の 2 倍 |
+| 前面 | `frontimage[n]` または `frontimage[向き][0]`（向き式は状態 1 つの標識だけ。複数の状態を持つ信号は番号式） | 通常の画像と同じ |
+| 前面の斜め | `frontdiagonal[n][0]` または `frontdiagonal[n]` | 通常の画像の 2 倍 |
+| 左側通行用の通常 | `image[向き][1]` | 通常の画像と同じ |
+| 左側通行用の斜め | `diagonal[n][1]` | 通常の画像の 2 倍 |
+| 左側通行用の前面 | `frontimage[向き][1]` | 通常の画像と同じ |
+| 左側通行用の前面の斜め | `frontdiagonal[n][1]` | 通常の画像の 2 倍 |
+
+- 番号式（`[n]`）は 0 から数え、4 の倍数の枚数でなければ makeobj が止まる（上限は 32 枚）。向きの名前は、通常の標識・信号が `n`・`s`・`w`・`e`、交通信号機（`image[ne][0]` を書く信号）がさらに `nw`・`se`・`sw`・`ne`、私有道路が `ns`・`ew`。
+- 枚数が上の決まりと合わないリストは、makeobj が致命的エラーで止まる。
+- 左側通行用の 4 種は、信号でも私有道路でもなく、`image[ne][0]` も書いていない（＝普通の道路標識の）ときだけ書ける。
+- OTRP の読み込み側（`roadsign_reader.cc`）は、これらのリストを位置で見つける（「子ノードの数」で何本あるか判断する）。本家の makeobj が書く roadsign の node の版は 6 で、124.5 から変わっていない。OTRP の読み込みも 6 に対応する（`f201998164` で確認）。OTRP ソース内の makeobj は版 5 を書く。
+- 斜め用の画像の並び順（どのスロットがどのカーブか）は、makeobj のソースからは確かめていない。pak128 など実際の pak を使った動作の確認もしていない。
+- OTRP の `descriptor/writer/roadsign_writer.cc` と `makeobj/`（OTRP-KUTAv6 の `f201998164`、2026-12-17 に確認）には、これらのキーを書く処理が無い。使うには、本家 125.0 以降の makeobj で pak を作る。
 
 - 出典: [#809](https://github.com/teamhimeh/simutrans/pull/809)（2026-11-12 マージ）、リリース v63_3
 - 関連する wiki: 記載なし
@@ -168,17 +188,31 @@ makeobj 60.12 で追加された斜め方向の信号画像を使えるように
 - 建物を建てるときは、真上から高さ制限の段数までの間に高架や橋があると建設できない。
 - 設定していないアドオンは、建物の全タイル・全配置の画像のうち一番高いものから自動で算出する。1 つの建物に 1 つの値で、タイルごとの値ではない。v64_1（#833）で、画面なしの実行（headless）と画面ありの実行で算出値が違う不具合を直した（pak に入っている画像の元の位置・幅から算出する）。
 - v64_1（#828）から、建物を建てるときの高さの余裕の確認は、手動の建設だけでなく、市・産業の自動配置にも入った（リリースノートは「すべての建物」。詳しくは[way のページ](/spec/way)の「建物の上空の高さ制限」）。
-- pak の中では 1 バイトの値で、255 が「設定なし」。dat のキー名は、ソースの makeobj 書き出し部分にこの値を書く処理が無いので分からない。
+- pak の中では 1 バイトの値で、255 が「設定なし」。
+- **dat のキーは `height_clearance`**（整数、既定 255＝設定なし）。本家の `building_writer.cc` の `height_clearance = obj.get_int("height_clearance", 255)`（コメントは「height clearance needed above; if not set, take from tile images」）で、タグ 125.0・125.0.1 と master（`1e15227a8c`）に入っている。124.5 には無い。値の単位は writer のコードからは分からない（上の説明は OTRP のソースと PR による）。OTRP の `descriptor/writer/building_writer.cc`（OTRP-KUTAv6 の `f201998164`）には、このキーを書く処理が無い。
 - 機能は makeobj 60.12 で追加されたもので、作者は makeobj の公式リリース後にマージするとコメントした。
 
 - 出典: [#696](https://github.com/teamhimeh/simutrans/pull/696)（2026-10-24 マージ）、リリース v62_4_1
+- 関連する wiki: 記載なし
+
+### way・橋の `clip_below`（makeobj 60.9、v54_0_1）
+
+表示設定「高架下の道の描画を省略」で「アドオンの設定を使用」を選んだときに参照される、way と橋の設定。
+
+- **dat のキーは `clip_below`**（0 か 1。範囲外の値は 0〜1 に丸められる）。1 のとき、高架の下の地面の描画を省略する。
+- 既定は、way が 1。橋は、電力線の橋（`waytype=powerline`）以外が 1、電力線の橋は 0。
+- 本家の `way_writer.cc` と `bridge_writer.cc` の `obj.get_int_clamped("clip_below", …, 0, 1)` で、タグ 124.5・125.0・125.0.1 と master（`1e15227a8c`）に入っている（2026-12-17 に確認）。way の node の版は 8、橋は 11（OTRP の読み込み側 `way_reader.cc`・`bridge_reader.cc` も同じ版を読む）。
+- OTRP の `descriptor/writer/way_writer.cc`・`bridge_writer.cc`（OTRP-KUTAv6 の `f201998164`）には、このキーを書く処理が無い。使うには、本家の makeobj（60.9 以降）で pak を作る。
+
+- 出典: 本家 `simutrans/simutrans` の `src/simutrans/descriptor/writer/`（上のタグ）。OTRP 側の挙動は [#455](https://github.com/teamhimeh/simutrans/pull/455)・[#695](https://github.com/teamhimeh/simutrans/pull/695)
 - 関連する wiki: 記載なし
 
 ### 産業の発電所フラグ（makeobj 60.11）
 
 makeobj 60.11 で産業に発電所のフラグが追加され、OTRP は v55_9（#566）でそれを読めるようにした。
 
-- フラグは pak 側で設定する（pak の中では 0＝発電所でない、1＝発電所、255＝指定なし）。dat のキー名は、ソースの makeobj 書き出し部分にこの値を書く処理が無いので分からない。
+- フラグは pak 側で設定する（pak の中では 0＝発電所でない、1＝発電所、255＝指定なし）。
+- **dat のキーは `electricity_producer`**（既定 `0xFF`＝255＝指定なし）。本家の `factory_writer.cc` が `obj.get_int("electricity_producer", 0xFF)` で読み、1 バイトで書く。タグ 124.5・125.0・125.0.1 と master（`1e15227a8c`）に入っている（2026-12-17 に確認）。OTRP の `descriptor/writer/factory_writer.cc`（OTRP-KUTAv6 の `f201998164`）には、このキーを書く処理が無い。
 - 指定なし（255）の pak と、このフラグを持たない古い pak は、産業名の末尾が `kraftwerk` か `Power Plant` のものを発電所とみなす。フラグを明示した産業は、名前に関係なくフラグのとおりに扱われる。
 - wiki の OTRP-Home にある、産業名の末尾に `kraftwerk` か `Power Plant` を付ける方法は v54 からのもの。生産できる発電所は v54_0_1（#470・#480）で入った。
 
@@ -209,7 +243,7 @@ OTRP が読める pak の makeobj の版は、wiki の OTRP-Home に「v54 以�
 |---|---|---|
 | v44_4 | 本家 124.3.1 の makeobj で作った pak を読めるようにした。dat の cost と maintenance を sint64 にした | [#86](https://github.com/teamhimeh/simutrans/pull/86)（2025-07-10 マージ） |
 | v52_1 | 本家 124.3.1 の pakset の既定のインストール先（Windows は `C:\ProgramData\Simutrans`）の pakset を、フォルダを動かさずに読める | [#411](https://github.com/teamhimeh/simutrans/pull/411)（2026-03-14 マージ） |
-| v54_0_1 | makeobj 60.9 のアドオンを読める。あわせて表示設定に「高架下の道の描画を省略（Clip below elevated ways）」を足し、「省略しない」「全て省略」「アドオンの設定を使用」から選べるようにした。アドオン側で指定できるのは way と橋。dat のキー名は、ソースの makeobj 書き出し部分にこの値を書く処理が無いので分からない。この値を持たない古い pak は、電力線以外を「省略する」扱いになる | [#455](https://github.com/teamhimeh/simutrans/pull/455)（2026-04-11 マージ） |
+| v54_0_1 | makeobj 60.9 のアドオンを読める。あわせて表示設定に「高架下の道の描画を省略（Clip below elevated ways）」を足し、「省略しない」「全て省略」「アドオンの設定を使用」から選べるようにした。アドオン側で指定できるのは way と橋（dat のキーは、「way・橋の `clip_below`」の項）。この値を持たない古い pak は、電力線以外を「省略する」扱いになる | [#455](https://github.com/teamhimeh/simutrans/pull/455)（2026-04-11 マージ） |
 | v54_0_1 | extended 用の pak を読める。extended の機能は使えない | [#464](https://github.com/teamhimeh/simutrans/pull/464)（2026-04-18 マージ） |
 | v55_9 | makeobj 60.11 のアドオンを読める（産業の発電所フラグ。指定の無い pak は名前の末尾で判定する） | [#566](https://github.com/teamhimeh/simutrans/pull/566)（2026-06-27 マージ） |
 | v60_0_1 | 橋の `clip_below` の設定を正しく読めず pak の読み込みに失敗する不具合を直した。リリースノートは「makeobj 60.11 の一部の pak が読めない不具合」と書き、PR のコメントは makeobj 60.9 で作った高架・橋のアドオンで確認したと書く | [#695](https://github.com/teamhimeh/simutrans/pull/695)（2026-08-13 マージ） |
@@ -217,7 +251,7 @@ OTRP が読める pak の makeobj の版は、wiki の OTRP-Home に「v54 以�
 
 - sint64 化（#86）のレビューでは、値を使う側（`goods_manager.cc` など）も、従来の範囲（uint16）を超える値で壊れないよう更新することが求められた。最終的に全部が更新されたかは原文から確認できない。
 - makeobj 60.12 が増やした機能のうち、OTRP が使えるようにしたのは、建物の height clearance（v62_4_1）と斜め方向の信号画像（v63_3）。
-- v63_4 のソースに入っている makeobj は、バージョン表示が 60.5 相当で、clip_below・height clearance・斜め方向の信号画像・発電所フラグを pak に書く処理を持たない。これらを使うには、上の版の makeobj で pak を作る必要がある。
+- v63_4 のソースに入っている makeobj は、バージョン表示が 60.5 相当で、clip_below・height clearance・斜め方向の信号画像・発電所フラグを pak に書く処理を持たない（OTRP-KUTAv6 の `f201998164` の `descriptor/writer/` でも、2026-12-17 時点で同じ）。これらを使うには、本家の makeobj で pak を作る。dat のキーは各項に書いた（`clip_below`・`height_clearance`・`electricity_producer`・信号の `diagonal`・`frontimage`・`frontdiagonal`）。
 - 本体の pak 読み込みは、makeobj のバージョン番号ではなく、pak の中の各部品の形式の版番号で読み分けている。そのため、表の「makeobj の版」と OTRP の版の対応は、コードでは確かめていない。形式の版が合えば、費用・維持費は 64 ビット整数（sint64）で読み、way の clip_below・橋の clip_below・建物の height clearance・産業の発電所フラグは、それぞれの新しい形式の版から読む。
 - 関連する wiki: [OTRP-Home](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home)（v54 以降の読み込みは記載あり。上の表のうち v54 より後と sint64 は記載なし）
 

@@ -52,8 +52,8 @@
 - makeobj 60.9 で追加された `clip_below` に対応し、表示設定の「高架下の道の描画を省略(Clip below elevated ways)」で「省略しない」「全て省略」「アドオンの設定を使用」を選べる。アドオン側の設定は way と橋が持つ。pak128 Nightly 2026-04-04（124.4 用）が読めることを作者が確認している。
 - 建物の `height clearance`（#696）: 建物アドオンに上空の高さ制限を設定でき、制限より低い高架線は建物の上に建設できない（制限と同じ高さなら建設できる）。逆に、建物を建てるとき、真上から制限の段数までの間に高架や橋があると建設できない。未設定のアドオンは建物画像の高さ等から自動算出される。
 - 斜め信号画像（#809）: 斜めタイルでは、way に diagonal 設定がなくても信号が斜めに表示されることを作者が確認した。直角のカーブタイルと直線タイルは従来どおり。
-- 産業の発電所フラグ（#566）は、pak ファイル側で設定できる。フラグが設定されていない（旧来の）産業は、wiki にあるとおり産業名の末尾が `kraftwerk` か `Power Plant` であれば発電所として扱う。フラグのキー名は確かめられなかった。
-- OTRP のソースに含まれる makeobj は、上の `clip_below`・`height clearance`・斜めの信号画像・発電所フラグを pak に書き出す処理を持たない。これらを使うアドオンは、本家の新しい makeobj で作る。
+- 産業の発電所フラグ（#566）は、pak ファイル側で設定できる。フラグが設定されていない（旧来の）産業は、wiki にあるとおり産業名の末尾が `kraftwerk` か `Power Plant` であれば発電所として扱う。dat のキーは `electricity_producer`（2026-12-17、本家の `factory_writer.cc` で確認。詳しくは[アドオン制作](/tips/addon)）。
+- OTRP のソースに含まれる makeobj は、上の `clip_below`・`height clearance`・斜めの信号画像・発電所フラグを pak に書き出す処理を持たない。これらを使うアドオンは、本家の新しい makeobj で作る。dat のキーは[アドオン制作](/tips/addon)にある。
 - 出典: [#86](https://github.com/teamhimeh/simutrans/pull/86)（2025-07-10 マージ）、[#455](https://github.com/teamhimeh/simutrans/pull/455)（2026-04-11 マージ）、[#464](https://github.com/teamhimeh/simutrans/pull/464)（2026-04-18 マージ）、[#566](https://github.com/teamhimeh/simutrans/pull/566)（2026-06-27 マージ）、[#695](https://github.com/teamhimeh/simutrans/pull/695)（2026-08-13 マージ）、[#771](https://github.com/teamhimeh/simutrans/pull/771)（2026-10-18 マージ）、[#696](https://github.com/teamhimeh/simutrans/pull/696)（2026-10-24 マージ）、[#809](https://github.com/teamhimeh/simutrans/pull/809)（2026-11-12 マージ）、リリース v44_4、v54_0_1、v55_9、v60_0_1、v62_3、v62_4_1、v63_3
 - 関連する wiki: [OTRP-Home](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home)（v54 の makeobj 60.9 と Extended 用 pak までは記載あり / 60.11 以降は記載なし）
 
