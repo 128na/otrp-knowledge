@@ -250,7 +250,7 @@ OTRP が読める pak の makeobj の版は、wiki の OTRP-Home に「v54 以�
 - sint64 化（#86）で、dat の cost と maintenance は従来の範囲（uint16）を超える値を書ける。値を使う側がすべて更新されたかは、原文から確認できない。
 - makeobj 60.12 が増やした機能のうち、OTRP が使えるようにしたのは、建物の height clearance（v62_4_1）と斜め方向の信号画像（v63_3）。
 - v63_4 のソースに入っている makeobj は、バージョン表示が 60.5 相当で、clip_below・height clearance・斜め方向の信号画像・発電所フラグを pak に書く処理を持たない（OTRP-KUTAv6 の `f201998164` の `descriptor/writer/` でも、2026-12-17 時点で同じ）。これらを使うには、本家の makeobj で pak を作る。dat のキーは各項に書いた（`clip_below`・`height_clearance`・`electricity_producer`・信号の `diagonal`・`frontimage`・`frontdiagonal`）。
-- 本体の pak 読み込みは、makeobj のバージョン番号ではなく、pak の中の各部品の形式の版番号で読み分けている。そのため、表の「makeobj の版」と OTRP の版の対応は、コードでは確かめていない。形式の版が合えば、費用・維持費は 64 ビット整数（sint64）で読み、way の clip_below・橋の clip_below・建物の height clearance・産業の発電所フラグは、それぞれの新しい形式の版から読む。
+- 本体の pak 読み込みは、makeobj のバージョン番号ではなく、pak の中の各部品の形式の版番号で読み分けている。makeobj の版（60.9・60.11・60.12）が書く部品の版番号と、OTRP がそれを読める最初の版の対応は、[互換性とバージョン](/spec/compatibility)の「makeobj の版と読める pak」に、ソースで確かめた表がある（2026-12-18）。形式の版が合えば、費用・維持費は 64 ビット整数（sint64）で読み、way の clip_below・橋の clip_below・建物の height clearance・産業の発電所フラグは、それぞれの新しい形式の版から読む。
 - 関連する wiki: [OTRP-Home](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home)（v54 以降の読み込みは記載あり。上の表のうち v54 より後と sint64 は記載なし）
 
 ## 使っていないアドオンの確認
