@@ -102,7 +102,7 @@ wiki の「ツール定義」にある番号のうち、PR とリリースノー
 | `general_tool[53]` `[54]` | wiki の表では「ウェイ設定の変更」「ウェイオフセットの変更」。[53] は道路の追い越しモード（一方通行を含む）と道路のフラグ（市道化の回避など）だけを後から書き換え、[54] は車両オフセットだけを（道路以外の way も含めて）書き換える。他プレイヤーの道は変えられない（所有権のチェックあり） | [#487](https://github.com/teamhimeh/simutrans/pull/487)（2026-05-15 マージ） |
 | `general_tool[55]` | 市内建築物のみを撤去するツール（v55_10）。範囲選択は始点と終点が同じ高さのときだけ働き、駅のある建物や他社の建物は消えない | リリース v55_10 |
 | `general_tool[56]` | 橋脚の撤去（前の節）。PR #617 のテスト手順では橋脚撤去ツールが `[55]` と書かれているが、市内建築物撤去ツールが入る前の番号で、リリースノートと wiki は `[56]`（v63_4 でも `[56]`） | リリース v57_0_1 |
-| `general_tool[57]` | 分岐器の画像の固定（v64。`TOOL_SET_SWITCH_IMAGE`）。タイル情報ダイアログの選択肢から呼ばれ、引数は `"<waytype>,<選択>"`。スクリプトでは `tool_set_switch_image`。選択肢は[アドオン制作のページ](/tips/addon)の「固定した分岐器画像の選択」 | [#816](https://github.com/teamhimeh/simutrans/pull/816)（2026-11-23 マージ） |
+| `general_tool[57]` | 分岐器の画像の固定（v64。`TOOL_SET_SWITCH_IMAGE`）。タイル情報ダイアログの選択肢から呼ばれ、引数は `"<waytype>,<選択>"`。スクリプトでは `tool_set_switch_image`。選択肢は[アドオン制作のページ](/tips/addon)の「分岐器の画像の固定と自動選択」 | [#816](https://github.com/teamhimeh/simutrans/pull/816)（2026-11-23 マージ） |
 | `general_tool[58]` | 市役所の移転（v64_1。`TOOL_MOVE_CITYHALL`）。ゲーム内の名前は「市役所を移転」で、都市情報ウィンドウのボタンから選ぶ（`ja.OTRP.tab`）。マップをクリックした所が新しい市役所の左上のマスになる。元の場所をクリックすると建て直す。公共事業プレイヤーだけが使える（`simtool.cc` の `tool_move_cityhall_t`）。v64_1_1（#837）で、建築予定範囲のプレビューを足し、新しい道路を必須としなくなり、建てられない理由をメッセージに詳しく出し、移転前のタイルを空にするようにした。高さの余裕の確認は[way のページ](/spec/way)の「建物の上空の高さ制限」 | [#828](https://github.com/teamhimeh/simutrans/pull/828)（2026-12-04 マージ）、[#837](https://github.com/teamhimeh/simutrans/pull/837)（2026-12-10 マージ） |
 
 ### 追加された dialog_tool
@@ -227,7 +227,7 @@ wiki「ツール定義」が 2026-11-21 に足した番号（#814、v63_4）。�
   - 1 画像あたりの領域を「Spacing:」で 1〜5 倍（`1x`〜`5x`）に広げられる。大きなサイズで作られたアドオンが、隣の車両と重ならずに見える。
   - 「Direction:」で、車両画像の向きを 8 方向（S・SW・W・NW・N・NE・E・SE。既定は S）から選べる。
   - 画像の種類のフィルター（Empty・Reverse・No_Electric・Reverse_No_Electric）で、空車画像や反転・パンタ下げの画像を見られる。積載の画像も確認できる（リリースノート）。
-  - これらのラベルは `ja.OTRP.tab` に訳が無く、英語のまま表示される（v64_1_1 で確認）。
+  - ラベルのうち、「Reverse」は `ja.OTRP.tab` に訳があり「向きを反転」と表示される。「Spacing:」「Direction:」、方向（S〜SE）、「Empty」「No_Electric」「Reverse_No_Electric」は訳が見つからず、英語のままとみられる（v64_1_1 の `ja.OTRP.tab` で確認。ゲーム内の表示は確かめていない）。
 - 鉄道車庫で路面電車の編成をコピーできない不具合は直った（v63_1_2、#798）。路面軌道車庫で編成をコピーできない不具合も、v63_5（#819）で直った（詳しくは[路面電車を鉄道車庫で扱う](/spec/way)の項）。
 - 出典: [#336](https://github.com/teamhimeh/simutrans/pull/336)（2026-02-06 マージ）、[#359](https://github.com/teamhimeh/simutrans/pull/359)（2026-02-11 マージ）、[#379](https://github.com/teamhimeh/simutrans/pull/379)（2026-02-18 マージ）、[#331](https://github.com/teamhimeh/simutrans/pull/331)（2026-01-31 マージ）、[#391](https://github.com/teamhimeh/simutrans/pull/391)（2026-02-23 マージ）、[#541](https://github.com/teamhimeh/simutrans/pull/541)（2026-05-28 マージ）、[#798](https://github.com/teamhimeh/simutrans/pull/798)（2026-11-04）、[#819](https://github.com/teamhimeh/simutrans/pull/819)（2026-11-23 マージ）、[#825](https://github.com/teamhimeh/simutrans/pull/825)（2026-12-03 マージ）、[#549](https://github.com/teamhimeh/simutrans/pull/549)（2026-05-31 マージ）
 - 関連する wiki: 編成テンプレート機能について（車庫の ctrl+「編成をコピー」で `vehicle[n]=` 行をコピーする記述のみ）

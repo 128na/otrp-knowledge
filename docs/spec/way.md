@@ -191,6 +191,7 @@
 
 - 設定は、way の建設アイコンを Ctrl を押しながらクリックして開く設定ウィンドウ（「敷設時の設定」）の「高さを維持」（`ja.OTRP.tab`）。オンにすると、高架全体を「始点のタイルの高さ + 通常の高架の高さ + 高度のオフセット」で建てる。オンのとき、高架のアイコンの右下に黄色の「=」が出る（`simtool.cc` の `draw_after`）。
 - 敷設できない場所（PR 本文）: 地上のタイルがその高架と同じ高さ以上のとき、建物や交差する way の高さの余裕（clearance）が保てないとき、深い海の上。平面交差はできる。
+- PR #826 の本文は「shift を押しながら」と書くが、マージ後のソースでは設定（「高さを維持」）で切り替える。shift は既存の高架の層を選ぶ操作で使う（`simtool.cc` の `is_elevated_layer_select`）。
 - shift を押して既存の高架の上から始めると、その高架の高さのまま続けて敷設する（`calc_fixed_height` のコメント。ゲームでは確かめていない）。
 - この設定は建設ツールの `default_param` の 8 番目の項目として送られる（[互換性とバージョン](/spec/compatibility)）。ショートカットキーで呼んだときは、ツールバー上のツールの設定を使う。
 
@@ -204,10 +205,10 @@
 
 **v64_1 での変更（#828・#833）:**
 
-- #828: 建物を建てるときの高さの余裕の確認が、height clearance を設定した建物だけでなく、すべての建物の建設に入った（リリースノート）。ソース（`simworld.cc` の `is_building_clearance_ok`、v64_1_1）では、建物の床を「敷地の全タイルの地面のうち一番高い角」の高さとして、地面から床の上までの間に橋・高架の地面（`lookup_no_dummy`）があれば建てない。床より上は、床の高さから「height clearance − 1」段上まで確認する（`top_z`。height clearance が 0 の建物は、床の高さまで）。建物を置く場所探し（`building_placefinder_t`、産業の `factory_builder_t`）と `hausbauer_t::build` がこの確認を呼ぶ。市役所移転ツールにも高さの余裕の確認がある（`ja.OTRP.tab` に専用のエラー文がある）。
+- #828: 建物を建てるときの高さの余裕の確認が、それまで手動の建設ツール（`desc` を渡した `square_is_free`）だけだったのが、市・産業の自動配置にも入り、リリースノートは「すべての建物の建設で参照する」と書く。ソース（`simworld.cc` の `is_building_clearance_ok`、v64_1_1）では、建物の床を「敷地の全タイルの地面のうち一番高い角」の高さとして、地面から床の上までの間に橋・高架の地面（`lookup_no_dummy`）があれば建てない。床より上は、床の高さから「height clearance − 1」段上まで確認する（`top_z`。height clearance が 0 の建物は、床の高さまで）。建物を置く場所探し（`building_placefinder_t`、産業の `factory_builder_t`）と `hausbauer_t::build` がこの確認を呼ぶ。市役所移転ツールにも高さの余裕の確認がある（`ja.OTRP.tab` に専用のエラー文がある）。
 - 「ignore climate」（気候を無視する設定）を押すと、床より上の確認は省く（リリースノート。ソースでは `ignore_clearance` の引数で、床までの地面の確認は省かない）。
-- #833: 設定していないアドオンの自動算出が、画面なしの実行（headless。MCP など）と画面ありの実行で違う値になる不具合を直した。算出に使う画像の位置・幅を、headless で書き換えた後の値でなく、pak に入っている元の値にした（`descriptor/image_reader.cc`・`building_desc.cc`）。
-- #828 が、都市の成長・建て替えなど、ほかの建物の建設経路にどこまで効くかは、個別には確かめていない（確認したのは上の場所探しと `hausbauer_t::build` の呼び出し）。
+- #833: 設定していないアドオンの自動算出が、画面なしの実行（headless。MCP など）と画面ありの実行で違う値になる不具合を直した。算出に使う画像の位置・幅を、headless で書き換えた後の値でなく、pak に入っている元の値にした（`descriptor/reader/image_reader.cc`・`building_desc.cc`）。
+- 確認したのは、上の場所探し・`hausbauer_t::build`・`simcity.cc` の市役所・記念碑の配置と移転（`move_townhall`）での呼び出し。これ以外の建設経路は個別には確かめていない。
 
 - 出典: [#696](https://github.com/teamhimeh/simutrans/pull/696)（2026-10-24 マージ）、[#828](https://github.com/teamhimeh/simutrans/pull/828)（2026-12-04 マージ）、[#833](https://github.com/teamhimeh/simutrans/pull/833)（2026-12-04 マージ）、リリース v62_4_1、v64_1
 - 関連する wiki: 記載なし
