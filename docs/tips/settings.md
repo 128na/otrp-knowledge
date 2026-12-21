@@ -73,9 +73,11 @@ simuconf.tab で設定できる。キーは `driveleft_base_offset_<方角>`（�
 ### 航送の運賃の設定
 
 - 航送される編成の積載物の運賃の一部（比率）を、航送する側が受け取る。キーは `shipping_income_percentage`（0〜100、既定 0）。0 のときは運賃は全部、航送される側のものになる。
-- 航送中の「通行料」相当は `toll_shipping_percentage`（0〜100）で、航送する側の編成の運行費に対する比率。書かなければ `toll_runningcost_percentage` と同じ値になる（旧版のセーブも同じ）。
-- 航送の運送費比率は、この `toll_shipping_percentage` に分かれた。
-- v63_0_1 で、航送単価を waytype ごとに設定できるようになった（[#774](https://github.com/teamhimeh/simutrans/pull/774)）。キーは `revenue_<載せられる側>_shipped_by_<運ぶ側>`（例: `revenue_track_shipped_by_water`）。載せられる側は `road`・`track`・`tram`・`monorail`・`maglev`・`narrowgauge`・`water`、運ぶ側はそれに `air` を足したもの。0〜1000000、既定 0。単位は 1 マスあたり、編成の長さ 1 マスあたりの 1/100 クレジット。
+- 航送中の「通行料」相当は `toll_shipping_percentage`（0〜100）で、航送する側の編成の運行費（荷を積む側の車両の分）に対する比率で、航送中に 1 マス進むごとに、航送される編成の長さに応じて払う。v62 より前は、航送の通行料も他社の way を走る通行料と同じ `toll_runningcost_percentage` で決まっていた。今は航送だけ別の設定にしたので、航送の通行料を way の通行料と別の値にできる。`toll_shipping_percentage` を書かなければ `toll_runningcost_percentage` と同じ値になるので、設定を変えていなければ従来と同じ額のままで（旧版のセーブも同じ）、変えたいときだけ書く。
+- v63_0_1 で、航送単価を waytype ごとに設定できるようになった（[#774](https://github.com/teamhimeh/simutrans/pull/774)）。キーは `revenue_<載せられる側>_shipped_by_<運ぶ側>`（例: `revenue_track_shipped_by_water`）。載せられる側は `road`・`track`・`tram`・`monorail`・`maglev`・`narrowgauge`・`water`、運ぶ側はそれに `air` を足したもの。0〜1000000、既定 0（課金しない）。
+  - 額は「設定値 × 運んだ距離（マス）× 航送される編成の長さ（マス）÷ 100」クレジット。運んだ距離は、乗せた駅から降ろした駅までの距離で、縦のマス数と横のマス数の足し算（斜めに進んでも、縦と横を別々に数えるので 2 マス）。編成の長さは、連結している編成を全部足した長さ（車両 1 台が 1 マスとは限らず、車両ごとに決まっている長さの合計。16 で 1 マス）。端数は 1/100 クレジット未満を切り捨てる。
+  - 例: `revenue_road_shipped_by_water = 50` で、長さ 2 マスの自動車の編成を船が 10 マス先まで運ぶと、50 × 10 × 2 ÷ 100 = 10 クレジット。
+  - 降ろしたときに、航送された編成の所有者が、航送した側の所有者へ払う。同じ会社どうしでは払わない（通行料も同じ）。お金は 3 種類あり、(1) 降ろしたときに 1 回払うこの運賃、(2) 航送中に 1 マスごとに払う通行料（`toll_shipping_percentage`）、(3) 積載物の運賃から航送する側が取る分（`shipping_income_percentage`）は、それぞれ別に加わる。
 - いずれも高度な設定と simuconf.tab の両方にある。
 
 - 出典: [#740](https://github.com/teamhimeh/simutrans/pull/740)（2026-09-19 マージ）、リリース v62_0_3、v63_0_1
