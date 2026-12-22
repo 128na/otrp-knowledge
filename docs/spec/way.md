@@ -193,7 +193,7 @@ wiki の [E]・[S] の説明に、この連結待機の編成への進入の例�
 
 解除すれば建てられること、踏切の設置条件、既存の方向の保存は、ソースで読んだだけで、ゲームでは確かめていません。
 
-<!-- 確かめた場所: v64_1_1 の `simtool.cc` の `single_tile_way`、`simtool.h` のコメント、`gui/overtaking_mode.cc`、`ja.OTRP.tab`。2 回クリックで 1 マスだけ建設できることは v63 までの版で確かめた。 -->
+<!-- 確かめた場所: v64_1_1 の `simtool.cc` の `single_tile_way`、`simtool.h` のコメント、`gui/overtaking_mode.cc`、`ja.OTRP.tab`、踏切の条件は `bauer/wegbauer.cc` の `check_crossing`。2 回クリックで 1 マスだけ建設できることは v63 までの版で確かめた。 -->
 
 ### 勾配の抵抗値（tile_height が 16 でない pakset）
 
