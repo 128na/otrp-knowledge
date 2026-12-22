@@ -163,7 +163,6 @@ ON のときはゲームをリロードすると全産業がつながるので�
 
 - 開錠後にパスワードを削除する「Clear Password」ボタンがあります。
 - ネットワークゲームでは、公共事業が開錠済みなら、パスワード付きの他会社を認証なしで代理操作できます。一人用では認証を求めます。この設定が効くのは、パスワードの設定・解除の部分です。
-- サーバー管理者が他社を操作するときは、原則 `nettool` でパスワードを解除します。サーバー管理者と `nettool` の部分は、ソースでは確かめていません。
 
 ### 他社駅の上に高架線を引く（`allow_elevated_way_over_others_halt`）
 
@@ -231,7 +230,7 @@ Local Test     = 192.168.1.1
   - 徒歩連絡を追加（[#547](https://github.com/teamhimeh/simutrans/pull/547)）
   - 高度な設定を開くだけで `show_names`（最大値が 3、本来は 31）と `show_month`（最大値が 7、本来は 8）の値が下がる不具合を修正（[#664](https://github.com/teamhimeh/simutrans/pull/664)）
 - v57_0_1（2026-07-11）
-  - `allow_unlock_by_public` と「Clear Password」ボタンを追加（[#615](https://github.com/teamhimeh/simutrans/pull/615)、[#605](https://github.com/teamhimeh/simutrans/pull/605)）
+  - `allow_unlock_by_public` と「Clear Password」ボタンを追加（[#615](https://github.com/teamhimeh/simutrans/pull/615)）
   - `overloaded_acceleration` を追加（[#593](https://github.com/teamhimeh/simutrans/pull/593)）
 - v56（2026-07-08）
   - ネットワークゲームで `reverse_base_offset_*` が同期されない不具合を修正。値をセーブデータにも記録するように（[#599](https://github.com/teamhimeh/simutrans/pull/599)）
