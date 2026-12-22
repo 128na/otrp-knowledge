@@ -14,18 +14,20 @@
 
 本家の版と、保存するセーブ版の対応は次のとおりです。
 
-| 本家の版 | 保存するセーブ版（`SIM_SAVE_MINOR`） | 版の数字の上では |
-|---|---|---|
-| 124.3.1 | 0.124.3 | 読める |
-| 124.4、124.4.1 | 0.124.4 | 読める |
-| 124.5 | 0.124.5 | 読める |
-| 125.0 | 0.125.5 | 読める |
-| 125.0.1（`master` の 125.0.2 Nightly、`1e15227a8c` も同じ） | 0.125.6 | 読める（125.6 が上限そのもの） |
+| 本家の版 | 保存するセーブ版 |
+|---|---|
+| 124.3.1 | 0.124.3 |
+| 124.4、124.4.1 | 0.124.4 |
+| 124.5 | 0.124.5 |
+| 125.0 | 0.125.5 |
+| 125.0.1（125.0.2 Nightly も同じ） | 0.125.6（OTRP が読める上限そのもの） |
+
+<!-- 確かめた場所: セーブ版は `SIM_SAVE_MINOR`。125.0.2 Nightly は `master` の `1e15227a8c`。 -->
 
 - OTRP の上限は 125.6 です。セーブ版がこれより大きいときだけ読み込みを断ります。比べているのは版の数字だけで、中身の形式は見ません。
 - 本家も、自分の版より新しいセーブ版を断ります。本家が 125.6 より新しいセーブ版を出したら、OTRP の上限を上げるまで読めません。
 - 124.5・125.0 のセーブを OTRP で実際に読んで動くかは確かめていません（版の数字で断られないことまでしか見ていません）。本家 125.0.1 のセーブを実際に読んだ確認は、リリースノートの記述によります。
-- 本家 124.3.1 までの読み込みについて、リリースノートは「保存はできません。一部情報は互換性が無いため失われます」と書いています。
+- 本家 124.3.1 までの読み込みについて、v51 のリリースノートは「保存はできません。一部情報は互換性が無いため失われます」と書いています。
 - 124.3.1 の読み込みでは、仕様が変わった一部の変数はデータを破棄するか OTRP 用のデータに変換します。動作確認は、産業・市あり、列車走行中の 124.3.1 データで行われています。
 - 本家形式の 125.6 より新しいセーブデータと、OTRP の版が本体の版（v64_1_1 では 64）より新しいセーブデータは読み込まず、「互換性が無いため、ロードできません。」と表示します。
 - 本家が保存した `settings.xml`（設定ファイル）は OTRP では読めず、起動時に削除されます。
@@ -59,9 +61,12 @@ wiki の OTRP-Home は「v51 では 124.3.1 の pakset・セーブのロード�
 | 60.12 | 125.0・125.0.1 | building 12（`height_clearance` を追加し、旧 `gtyp` の項目を外した）。roadsign は版 6 のまま、斜め・前面などの画像リストを子ノードとして追加 |
 
 - 版番号が変わっていないのは、roadsign（6）、tunnel（6）、way_obj（2）ほかです。ただし中身が同じとは限りません（125.0 の way・way_obj の writer は、版番号を上げないまま斜めの画像を追加しています）。
-- makeobj のバージョン番号（`MAKEOBJ_VERSION`）は、pak の読み込みでは照合されません。pak の読み込みが見るのは、pak ファイルの先頭に書かれた形式の版（`COMPILER_VERSION_CODE`、`0.1.3exp`）で、本家 125.0.1 も OTRP も同じ値です。そのうえで部品ごとの版番号で読み分けます。
-- OTRP の `MAKEOBJ_VERSION`（`60.5`）は、makeobj が表示する文字列だけに使われます。
-- 60.12 の roadsign の画像リストは末尾の子ノードとして付きます。古い読み込み側は知らない子ノードを無視すると、本家のコミットメッセージ（`7d212b8ace`）に書かれています（読み込み側のコードでは確かめていません）。
+- makeobj のバージョン番号は、pak の読み込みでは照合されず、部品ごとの版番号で読み分けます。
+- 古い読み込み側は、60.12 の roadsign に増えた画像を無視するとされています（確かめていません）。
+
+<!-- 確かめた場所: `MAKEOBJ_VERSION`（OTRP は `60.5`。makeobj が表示する文字列だけに使う）。読み込みが見るのは pak の先頭の `COMPILER_VERSION_CODE`（`0.1.3exp`。本家 125.0.1 も同じ値）。roadsign の画像リストを末尾の子ノードにした話は本家のコミット `7d212b8ace`。 -->
+
+OTRP がそれぞれを読めるようになった版は、頁末の「変更履歴」にあります。
 
 60.9 以降で追加された機能:
 
@@ -78,7 +83,7 @@ wiki の OTRP-Home は「v54 以降は makeobj 60.9 の pak と Extended 用 pak
 
 ### 古い pak・アドオンの扱い
 
-- 路面軌道（`tram_track`）属性の wayobj と roadsignal のアドオンは、pak 読み込み時に鉄道（`track`）属性に読み替えます。
+- 路面軌道（`tram_track`）属性の wayobj と roadsign のアドオンは、pak 読み込み時に鉄道（`track`）属性に読み替えます。
 - 緩急坂の導入前のアドオンや、古い makeobj で作った pak（112.3 以前用）は、緩坂・急坂の両方に設置できます。
 
 ## OTRP のセーブデータと版の混用
@@ -116,7 +121,7 @@ wiki の OTRP-Home は「Readable by standard」だけで、v54 形式などで�
 ### 旧版で保存すると読めなくなる機能
 
 - 同じ waytype の重ならない斜めタイルを同じタイルに 2 種類置いたマップは、古い版で保存すると「踏切アドオン不足」でセーブデータが読めなくなります。
-- 編成・路線・駅の最大数は、32 ビット整数の範囲です（以前は 65534）。
+- 編成・路線・駅の最大数は、32 ビット整数の範囲です。
 
 この項はソースでは確かめていません。
 
@@ -144,18 +149,12 @@ wiki「所要時間ベース旅客経路探索について」の「v55_10 以前
 ## ネットワークゲーム（NS）の互換性
 
 - OTRP の版が違う相手には、サーバー一覧から参加できません。一覧の「リビジョン:」（OTRP のバージョン）が自分の版と違うと赤く表示され、「ゲームに参加」ボタンが押せなくなります（相手のリビジョンが不明のときは一致とみなします）。
-- `-net` 引数でサーバーに接続するときも pakset を比較し、異なる pakset でのアクセスは禁止できます。
+- `-load net:サーバー名` の引数で接続するときも pakset を比較し、違えば接続しません。
 - 16 番目以降の会社がある場合の保存は、上の「会社数 63 社と旧版での保存」を参照してください。
 
-道路・線路などの建設ツールは `default_param` で渡します。項目は 8 つです。版が進むごとに、末尾に追加されてきました。
+道路・線路などの建設ツールは `default_param` で渡します。形式は `"way_name,overtaking_mode,street_flag,height_offset,vehicle_offset,allow_closed_diagonal,prohibit_one_tile_way,keep_height"` の 8 項目です。
 
-| 版 | 項目数 | 形式 |
-|---|---|---|
-| v63_4 まで | 6 | `"way_name,overtaking_mode,street_flag,height_offset,vehicle_offset,allow_closed_diagonal"`（最後の項目は省略でき、省略すると `allow_closed_diagonal` はオフ） |
-| v64 | 7 | 末尾に `prohibit_one_tile_way` |
-| v64_1・v64_1_1 | 8 | 末尾に `keep_height`（高架の「高さを維持」） |
-
-- 読む側は、前の 4 項目があれば読み、足りない末尾の項目は古い形式として既定の値（斜めの併設はオフ、1 マス way は許可、高架は地面に沿う）にします。
+- 読む側は、`way_name` に続く 4 項目があれば読み、足りない末尾の項目は古い形式として既定の値（斜めの併設はオフ、1 マス way は許可、高架は地面に沿う）にします。
 - `prohibit_one_tile_way` は、建設ツールを送るクライアントの表示設定を載せて、全クライアントが同じ建設結果になるようにするためのものです。
 - 版違いの相手とは、項目の増減のためではなく、リビジョンの食い違いで参加できません。項目の増減で版違いの接続の挙動が実際にどう変わるかは、ネットワークでは確かめていません。
 
@@ -175,13 +174,13 @@ wiki の OTRP-Releases-(v31‐v35) の「Universal binary、Homebrew でのラ�
 
 ## 変更履歴
 
-日付は、その版のリリース日です。「使う版」は、リリースノートが案内している版です。
+日付は、その版のリリース日です。
 
 - v64_1（2026-12-04）
   - 建設ツールの `default_param` に `keep_height` を追加（[#826](https://github.com/teamhimeh/simutrans/pull/826)）
 - v64（2026-11-23）
   - セーブデータが v64 形式に。v63 以前の版では読めません（v63_5 までは v63 形式）（[#779](https://github.com/teamhimeh/simutrans/pull/779)、[#816](https://github.com/teamhimeh/simutrans/pull/816)、[#817](https://github.com/teamhimeh/simutrans/pull/817)）
-  - 建設ツールの `default_param` に `prohibit_one_tile_way` を追加（[#817](https://github.com/teamhimeh/simutrans/pull/817)）
+  - 建設ツールの `default_param` に `prohibit_one_tile_way` を追加し、6 項目から 7 項目に（[#817](https://github.com/teamhimeh/simutrans/pull/817)）
 - v63_3（2026-11-12）
   - makeobj 60.12 の斜め方向の信号画像に対応（[#809](https://github.com/teamhimeh/simutrans/pull/809)）
   - Mac 版が notarization に対応（[#807](https://github.com/teamhimeh/simutrans/pull/807)、[#808](https://github.com/teamhimeh/simutrans/pull/808)）
@@ -200,7 +199,7 @@ wiki の OTRP-Releases-(v31‐v35) の「Universal binary、Homebrew でのラ�
 - v62_2（2026-10-12）
   - `nettool` を 15 より大きい会社に対応させ、パスワードの設定・解除ができない不具合を修正。必要なら `nettool` をソースからビルドし直します（[#759](https://github.com/teamhimeh/simutrans/pull/759)）
 - v62_1（2026-10-12）
-  - `-net` 引数で接続するときに pakset の比較をせずアクセスできた不具合を修正（[#755](https://github.com/teamhimeh/simutrans/pull/755)）
+  - `-load net:` の引数で接続するときに pakset の比較をせずアクセスできた不具合を修正（[#755](https://github.com/teamhimeh/simutrans/pull/755)）
 - v62_0_3（2026-09-26）
   - 同じ waytype の斜めタイルを 2 種類置く機能を追加（この機能を使うと、古い版での保存に制限があります）（[#738](https://github.com/teamhimeh/simutrans/pull/738)）
 - v61_0_4（2026-09-16）
@@ -249,7 +248,7 @@ wiki の OTRP-Releases-(v31‐v35) の「Universal binary、Homebrew でのラ�
 - v50_5（2026-01-27）
   - 緩急坂の導入前の pak を、緩坂・急坂の両方に設置できるように（[#316](https://github.com/teamhimeh/simutrans/pull/316)）
 - v50（2026-01-04）
-  - 路面軌道属性の wayobj・roadsignal を鉄道属性に読み替えるように。以前は route 計算ができず、設置できない・連続設置でクラッシュする不具合がありました（[#248](https://github.com/teamhimeh/simutrans/pull/248)）
+  - 路面軌道属性の wayobj・roadsign を鉄道属性に読み替えるように。以前は route 計算ができず、設置できない・連続設置でクラッシュする不具合がありました（[#248](https://github.com/teamhimeh/simutrans/pull/248)）
 - v47_1（2025-11-29）
   - Mac 版の権限を修正
   - 配布物のファイル名にタグ名が付くように（[#207](https://github.com/teamhimeh/simutrans/pull/207)）
