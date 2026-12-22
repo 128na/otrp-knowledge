@@ -20,6 +20,6 @@ features:
 
 ## このサイトの位置づけ
 
-OTRP の仕様は [OTRP wiki](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home) が正です。ここには、wiki に足りないことと、wiki に載せるほどでもない細かい知見だけを書きます。wiki と食い違うときは wiki を信じてください。
+OTRP の仕様は [OTRP wiki](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home) が正です。ここには、wiki に足りないことと、wiki に載せるほどでもない細かい知見だけを書きます。wiki と食い違うときは、wiki の記述が古いと本文に書いた所を除き、wiki を信じてください。
 
 OTRP は [teamhimeh/simutrans](https://github.com/teamhimeh/simutrans) で開発されている Simutrans の改造版です。このサイトは非公式で、作者が調べたことのメモです。
