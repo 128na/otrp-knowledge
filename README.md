@@ -11,9 +11,8 @@ OTRP（[teamhimeh/simutrans](https://github.com/teamhimeh/simutrans)）の実装
 |---|---|
 | `docs/spec/` | 仕様の補足 |
 | `docs/tips/` | Tips |
-| `docs/records/` | 記録（その時点の確認結果・経緯。書いたら変えない） |
-| `docs/wiki-index.md` | wiki のページ一覧 |
-| `docs/contributing.md` | 書き方（ページの足し方・ひな形） |
+| `contributing.md` | 書き方（何を書くか・ページの足し方・ひな形）。サイトには出ない |
+| `notes/` | wiki との違いの一覧と、確認の記録。サイトには出ない |
 | `docs/.vitepress/config.mts` | サイトの設定。目次はフォルダの中身から自動で作る |
 | `.github/workflows/deploy.yml` | `main` への push でサイトを作って GitHub Pages に公開する |
 
