@@ -8,12 +8,6 @@ hero:
     - theme: brand
       text: OTRP wiki（公式の仕様）
       link: https://github.com/teamhimeh/simutrans/wiki/OTRP-Home
-    - theme: alt
-      text: wiki のページ一覧
-      link: /wiki-index
-    - theme: alt
-      text: 書き方
-      link: /contributing
 
 features:
   - title: 仕様の補足
@@ -28,4 +22,4 @@ features:
 
 OTRP の仕様は [OTRP wiki](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home) が正です。ここには、wiki に足りないことと、wiki に載せるほどでもない細かい知見だけを書きます。wiki と食い違うときは wiki を信じてください。
 
-OTRP は [teamhimeh/simutrans](https://github.com/teamhimeh/simutrans) で開発されている Simutrans の改造版です。このサイトは非公式で、作者の手元で確かめたことのメモです。
+OTRP は [teamhimeh/simutrans](https://github.com/teamhimeh/simutrans) で開発されている Simutrans の改造版です。このサイトは非公式で、作者が調べたことのメモです。

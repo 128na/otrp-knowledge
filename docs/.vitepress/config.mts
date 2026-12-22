@@ -11,7 +11,6 @@ const wiki = 'https://github.com/teamhimeh/simutrans/wiki/OTRP-Home'
 const sections = [
   { dir: 'spec', text: '仕様の補足' },
   { dir: 'tips', text: 'Tips' },
-  { dir: 'records', text: '記録' },
 ]
 
 // ページの題名は、最初の「# 見出し」から取る。無ければファイル名。
@@ -37,13 +36,6 @@ const sidebar: DefaultTheme.SidebarItem[] = [
     collapsed: false,
     items: pagesOf(dir),
   })),
-  {
-    text: 'このサイトについて',
-    items: [
-      { text: 'wiki のページ一覧', link: '/wiki-index' },
-      { text: '書き方', link: '/contributing' },
-    ],
-  },
 ]
 
 export default defineConfig({
