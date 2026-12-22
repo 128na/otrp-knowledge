@@ -244,7 +244,7 @@ wiki の「ミニマップ画像出力ツールの設定」が書式欄の例に
   - 市内建築物の複数アドオン同時建設に、プリセットの保存・読み込みを追加（[#748](https://github.com/teamhimeh/simutrans/pull/748)）
   - 地図の画像出力を、ツール（`simple_tool[53]`）としても使えるように（[#753](https://github.com/teamhimeh/simutrans/pull/753)）
   - ツールの番号が一部ずれていた不具合（別のツールの番号が割り込まれていた）を修正（[#764](https://github.com/teamhimeh/simutrans/pull/764)）
-- v62_1（2026-10-12）
+- v62_1（2026-10-11）
   - 建設ウィンドウに、サムネイル（画像一覧）による選択を追加（[#762](https://github.com/teamhimeh/simutrans/pull/762)）
 - v62_0_3（2026-09-26）
   - 地図全体を画像に出力する「マップ画像を出力」ボタンを追加（[#744](https://github.com/teamhimeh/simutrans/pull/744)）
