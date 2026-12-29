@@ -182,6 +182,7 @@ wiki の [E]・[S] の説明に、この連結待機の編成への進入の例�
 **既定では、1 マスだけの way は建設できません。** 表示設定 `prohibit_one_tile_way`（既定は true）が true のあいだは、Ctrl を押しても建てません。
 
 - 解除するには、表示設定ウィンドウの「prohibit one tile way」のチェックを外します。way の建設アイコンを Ctrl を押しながらクリックして開く設定ウィンドウ（題名は道路が「道路の設定」、それ以外が「敷設時の設定」）にも同じチェックがあり、全アドオン共通の値を切り替えます（ツールチップは「Do not build a way on a single tile, even when Ctrl is pressed.」）。この 2 つのラベルは日本語訳が無く、英語のまま表示されます。
+- `simuconf.tab` に `prohibit_one_tile_way = 0` と書いても解除できます。この行があると、起動のたびにこの値になります。
 - 値は各クライアントの設定で、セーブデータには入りません。建設ツールの `default_param` に載せて送るので、ネットワークゲームでも建てる側の設定どおりに全クライアントで同じ結果になります。
 
 解除したときは、Ctrl を押して同じタイルを 2 回クリックすると、1 マスの way を建設できます（通常は建設されません）。
@@ -193,7 +194,7 @@ wiki の [E]・[S] の説明に、この連結待機の編成への進入の例�
 
 解除すれば建てられること、踏切の設置条件、既存の方向の保存は、ソースで読んだだけで、ゲームでは確かめていません。
 
-<!-- 確かめた場所: v64_1_1 の `simtool.cc` の `single_tile_way`、`simtool.h` のコメント、`gui/overtaking_mode.cc`、`ja.OTRP.tab`、踏切の条件は `bauer/wegbauer.cc` の `check_crossing`。2 回クリックで 1 マスだけ建設できることは v63 までの版で確かめた。 -->
+<!-- 確かめた場所: v64_1_1 の `simtool.cc` の `single_tile_way`、`simtool.h` のコメント、`gui/overtaking_mode.cc`、`ja.OTRP.tab`、踏切の条件は `bauer/wegbauer.cc` の `check_crossing`。2 回クリックで 1 マスだけ建設できることは v63 までの版で確かめた。`simuconf.tab` のキーは v64_3 の `dataobj/settings.cc`、読み込みの順は `simmain.cc`（`settings.xml` の後に `simuconf.tab`）（2026-12-29）。 -->
 
 ### 勾配の抵抗値（tile_height が 16 でない pakset）
 
@@ -304,6 +305,12 @@ wiki「航送機能」の航行費用の節は、通行料の式を `toll_waycos
 
 日付は、その版のリリース日です。
 
+- v64_3（2026-12-29、プレリリース）
+  - 短い滑走路で、空港に空きが無いとき、着陸した飛行機が浮いたまま描かれる不具合を修正（[#875](https://github.com/teamhimeh/simutrans/pull/875)）
+- v64_2（2026-12-23、プレリリース）
+  - 線路などの敷設時に、建設費と樹木などの撤去費の見積りを表示（[#852](https://github.com/teamhimeh/simutrans/pull/852)）
+  - 分岐タイルで、`vehicle_offset` を指定してもすれ違えない不具合を修正（[#851](https://github.com/teamhimeh/simutrans/pull/851)）
+  - 閉じた斜めの絵を持つ way で、階段状の端の曲がりが直角カーブの絵になる不具合を修正（[#844](https://github.com/teamhimeh/simutrans/pull/844)）
 - v64_1（2026-12-04）
   - 高架を、地形に関係なく敷き始めの高さで敷設する「高さを維持」を追加（[#826](https://github.com/teamhimeh/simutrans/pull/826)）
   - 建物の高さの余裕の確認を、市・産業の自動配置にも適用（[#828](https://github.com/teamhimeh/simutrans/pull/828)）

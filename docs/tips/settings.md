@@ -205,6 +205,8 @@ Local Test     = 192.168.1.1
 
 日付は、その版のリリース日です。
 
+- v64_3（2026-12-29、プレリリース）
+  - 「高度な設定」の「Simuconf.tab」ボタンで `simuconf.tab` を読み直すと、今のマップの大きさなどの値まで書き換わる不具合を修正（[#839](https://github.com/teamhimeh/simutrans/pull/839)）。v64_2 以前では、このボタンを押さないでください
 - v64（2026-11-23）
   - 未登場アドオンの建設を禁じる `prohibit_too_new` を追加。セーブデータは v64 形式に（[#817](https://github.com/teamhimeh/simutrans/pull/817)）
 - v63_1_2（2026-11-05）
