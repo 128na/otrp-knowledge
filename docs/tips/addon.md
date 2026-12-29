@@ -222,6 +222,14 @@ OTRP に同梱の makeobj は、バージョン表示が 60.5 で、`clip_below`
 
 日付は、その版のリリース日です。
 
+- v64_3（2026-12-29、プレリリース）
+  - 街の建物を向きのある画像で作っている場合、道のある側を向かないことがある不具合を修正（建て替え: [#856](https://github.com/teamhimeh/simutrans/pull/856)、[#858](https://github.com/teamhimeh/simutrans/pull/858)、斜めの隣にだけ道がある新築: [#859](https://github.com/teamhimeh/simutrans/pull/859)）。すでに建っている建物は、建て替わるまで向きが変わりません
+- v64_2（2026-12-23、プレリリース）
+  - 斜め・坂の駅の、隣とつながるときのホームの側と端の絵を修正（[#853](https://github.com/teamhimeh/simutrans/pull/853)、[#850](https://github.com/teamhimeh/simutrans/pull/850)）。ホームの側の決め方は、縦型の斜めのビット 3 が 0 の画像を北東側に描く前提です。逆（南西側）に描いた pak は、まっすぐな駅とのつながりが合わなくなります。前に建てた駅は、撤去して建て直すまで変わりません
+  - 閉じた斜めの絵（`diagonal[close1]`・`diagonal[close2]`）を持つ way の、階段状の端の曲がりが斜めの絵に（[#844](https://github.com/teamhimeh/simutrans/pull/844)）
+  - 8 向き以上のランドマーク・記念碑・市役所などが、地図を回すと別の向きの絵になる不具合を修正（[#854](https://github.com/teamhimeh/simutrans/pull/854)）。前の版で回してから保存したマップの向きは戻りません
+  - speedbonus.tab の `air=` の行が読まれるように（[#846](https://github.com/teamhimeh/simutrans/pull/846)）。`air_wt=` の行は読まれなくなります。年代設定が有効なとき、飛行機の運賃の基準が変わります
+  - pak の読み込みが途中で失敗すると、ファイル名つきの警告をログに出すように（`-debug` か `-log` を付けたとき）（[#843](https://github.com/teamhimeh/simutrans/pull/843)）
 - v64_1（2026-12-04）
   - 建物の高さ制限の確認が、市・産業の自動配置にも入るように（[#828](https://github.com/teamhimeh/simutrans/pull/828)）
   - 高さ制限の自動算出値が、画面なしと画面ありの実行で違う不具合を修正（[#833](https://github.com/teamhimeh/simutrans/pull/833)）

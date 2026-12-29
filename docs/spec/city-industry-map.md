@@ -236,6 +236,10 @@ wiki の「ミニマップ画像出力ツールの設定」が書式欄の例に
 
 日付は、その版のリリース日です。
 
+- v64_3（2026-12-29、プレリリース）
+  - 街の建物が道のない側を向くことがある不具合を修正（[#856](https://github.com/teamhimeh/simutrans/pull/856)、[#858](https://github.com/teamhimeh/simutrans/pull/858)、[#859](https://github.com/teamhimeh/simutrans/pull/859)）。すでに建っている建物は、建て替わるまで向きが変わりません
+- v64_2（2026-12-23、プレリリース）
+  - 8 向き以上のランドマーク・記念碑などが、地図を回すと別の向きになる不具合を修正（[#854](https://github.com/teamhimeh/simutrans/pull/854)）。前の版で回してから保存したマップの向きは戻りません
 - v63_1_2（2026-11-05）
   - 地形データ（高さマップ）の PNG 出力を追加（[#790](https://github.com/teamhimeh/simutrans/pull/790)）
 - v63_0_1（2026-11-03）
