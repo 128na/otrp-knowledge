@@ -100,6 +100,7 @@ OTRP のセーブは、保存時に選んで、少し前の版の形式で保存
   - スケジュールの、積む量の重量の指定（[スケジュールのページ](/spec/schedule)）。
   - 市役所の「撤去禁止」（[都市・産業のページ](/spec/city-industry-map)）。
   - 自家用車の経路の設定と、走っている自家用車の目的地・経路（[同上](/spec/city-industry-map)）。
+  - 駅で待っている客が、徒歩で乗り換えて来たかどうかの記録。
 - v64 形式で保存したデータは、v63 以前の OTRP では読めません。v63 形式を選んで保存すれば、v63 以前でも読める形になります。v64 で次の変更が入りました。
   - way ごとに 1 バイト（固定した分岐器画像の選択）。分岐器の画像を何も固定していなくても入ります（PR 本文）。
   - 貨物の種類の数が 1 バイトから 2 バイトに（駅の「貨物カテゴリごとの一覧」の個数、編成一覧・駅一覧のフィルター）。貨物種類の上限を 1023 に広げたためです。
@@ -173,7 +174,7 @@ wiki「所要時間ベース旅客経路探索について」の「v55_10 以前
 
 GitHub のリリースにある配布物は、Windows 版（GDI）、Linux 版、Mac 版です。ファイル名にはタグ名が付きます（`sim-WinGDI64-OTRPv65.exe.zip`、`sim-linux-OTRPv65.zip`、`sim-mac-OTRPv65.app.zip` の形）。
 
-- Windows 版は、v65 からライブラリが mingw64 から UCRT64 に変わりました。リリースノートは、Windows 10 以降は問題ないと思われるが、Windows 8.1 以前の利用者（とソースからビルドする人）は注意、と書いています。8.1 以前で動くかは確かめていません。
+- Windows 版は、v65 からライブラリが mingw64 から UCRT64 に変わりました。リリースノートは、Windows 10 以降は問題ないと思われるが、Windows 8.1 以前の利用者は注意、と書いています。8.1 以前で動くかは確かめていません。
 
 - Mac 版は Apple Silicon（arm64）向けで、Intel Mac 向けのビルドはありません。
 - Mac 版は `.app` bundle 形式で、必要なライブラリ（SDL3・FreeType・libpng など）を中に同梱します。
@@ -188,7 +189,7 @@ wiki の OTRP-Releases-(v31‐v35) の「Universal binary、Homebrew でのラ�
 日付は、その版のリリース日です。
 
 - v65（2026-12-30）
-  - セーブデータが v65 形式に。v64 以前の版では読めません（[#820](https://github.com/teamhimeh/simutrans/pull/820)、[#827](https://github.com/teamhimeh/simutrans/pull/827)、[#831](https://github.com/teamhimeh/simutrans/pull/831)、[#840](https://github.com/teamhimeh/simutrans/pull/840)）
+  - セーブデータが v65 形式に。v64 以前の版では読めません（[#820](https://github.com/teamhimeh/simutrans/pull/820)、[#827](https://github.com/teamhimeh/simutrans/pull/827)、[#831](https://github.com/teamhimeh/simutrans/pull/831)、[#836](https://github.com/teamhimeh/simutrans/pull/836)、[#840](https://github.com/teamhimeh/simutrans/pull/840)）
   - Windows 版のライブラリを mingw64 から UCRT64 に（[#888](https://github.com/teamhimeh/simutrans/pull/888)）
 - v64_1（2026-12-04）
   - 建設ツールの `default_param` に `keep_height` を追加（[#826](https://github.com/teamhimeh/simutrans/pull/826)）

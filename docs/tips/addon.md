@@ -205,7 +205,7 @@ dat の `distributionweight`（省略すると 3）を 0 にした `groundobj`�
 
 ### 名前を変えた・消した pak
 
-セーブデータにある名前が pak に無く、`compat.tab` にも無い `groundobj`・`movingobj` は、読み込むと消えて、足りないアドオンの一覧に出ます。別の物に化けることはありません。名前を変えるときは、`compat.tab` に旧名と新名を書けば引き継げます。滑走路・誘導路の名前も、道路や線路と同じく `compat.tab` で引き継げます。
+セーブデータにある名前が pak に無く、`compat.tab` にも無い `groundobj`・`movingobj` は、読み込むと消えて、足りないアドオンの一覧に出ます。別の物に化けることはありません。**消えた状態で上書き保存すると戻りません。**名前を変えるときは、`compat.tab` に旧名と新名を書けば引き継げます。滑走路・誘導路の名前も、道路や線路と同じく `compat.tab` で引き継げます。
 
 <!-- 確かめた場所: v65 のタグの `obj/groundobj.cc`・`vehicle/movingobj.cc` の `rdwr`、`boden/wege/runway.cc`（2027-01-02）。PR #882・#883・#885。 -->
 
