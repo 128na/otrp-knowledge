@@ -2,7 +2,7 @@
 
 > 関連する wiki: [OTRP-Home](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home)、[編成反転時用画像について](https://github.com/teamhimeh/simutrans/wiki/%E7%B7%A8%E6%88%90%E5%8F%8D%E8%BB%A2%E6%99%82%E7%94%A8%E7%94%BB%E5%83%8F%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-Image-for-Reversing)、[編成反転機能](https://github.com/teamhimeh/simutrans/wiki/%E7%B7%A8%E6%88%90%E5%8F%8D%E8%BB%A2%E6%A9%9F%E8%83%BD-%E9%80%A3%E7%B5%90%E8%A6%AA%E5%AD%90%E9%96%A2%E4%BF%82%E5%8F%8D%E8%BB%A2%E6%A9%9F%E8%83%BD-reverse-convoy---reverse-convoy-coupling)、[斜めタイル停留所・勾配タイル停留所について](https://github.com/teamhimeh/simutrans/wiki/%E6%96%9C%E3%82%81%E3%82%BF%E3%82%A4%E3%83%AB%E5%81%9C%E7%95%99%E6%89%80%E3%83%BB%E5%8B%BE%E9%85%8D%E3%82%BF%E3%82%A4%E3%83%AB%E5%81%9C%E7%95%99%E6%89%80%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
 
-アドオン制作者向けに、dat のキー、画像の決まり、pak と makeobj について、wiki に載っていない（または wiki より新しい）内容をまとめます。OTRP v64_1_1 の内容です。ゲームを動かしての確認はしていません。
+アドオン制作者向けに、dat のキー、画像の決まり、pak と makeobj について、wiki に載っていない（または wiki より新しい）内容をまとめます。OTRP v64_1_1 の内容に、v65 の分を足しています。ゲームを動かしての確認はしていません。
 
 <!-- 確かめた場所: PR とリリースノートの記述を v63_4 のソースと照合（2026-11-21）。v64 系の項は v64_1_1 のソースとリリースノートで確認（2026-12-17）。dat のキーの項は本家の `*_writer.cc` を各項のタグで確認。今の動きだけに書き直すときに、v64_1_1 のソースで一部を読み直した（2026-12-22）。 -->
 
@@ -193,6 +193,22 @@ makeobj 60.12 で追加された、斜め方向の信号画像を使えます。
 
 この項はソースでは確かめていません。
 
+## 地面の飾り・動く飾り（groundobj・movingobj）
+
+### `distributionweight=0` は自動で出ない
+
+dat の `distributionweight`（省略すると 3）を 0 にした `groundobj`・`movingobj` は、地図を作るときに自動では置かれません。リリースノートは `weight=0` と書いていますが、dat のキーは `distributionweight` です。
+
+また、`groundobj` は、その地形（平地・坂）の絵がどの季節にも無ければ、その地形には自動で置きません。
+
+<!-- 確かめた場所: v65 のタグの `obj/groundobj.cc` の `random_groundobj_for_climate`、`vehicle/movingobj.cc` の `random_movingobj_for_climate`、`descriptor/writer/groundobj_writer.cc`（2027-01-02）。PR #884。 -->
+
+### 名前を変えた・消した pak
+
+セーブデータにある名前が pak に無く、`compat.tab` にも無い `groundobj`・`movingobj` は、読み込むと消えて、足りないアドオンの一覧に出ます。別の物に化けることはありません。名前を変えるときは、`compat.tab` に旧名と新名を書けば引き継げます。滑走路・誘導路の名前も、道路や線路と同じく `compat.tab` で引き継げます。
+
+<!-- 確かめた場所: v65 のタグの `obj/groundobj.cc`・`vehicle/movingobj.cc` の `rdwr`、`boden/wege/runway.cc`（2027-01-02）。PR #882・#883・#885。 -->
+
 ## pak と makeobj の版
 
 wiki の OTRP-Home にある standard 用の pak（makeobj 60.9）と extended 用の pak のほか、OTRP v64_1_1 は次の pak も読めます。
@@ -222,6 +238,13 @@ OTRP に同梱の makeobj は、バージョン表示が 60.5 で、`clip_below`
 
 日付は、その版のリリース日です。
 
+- v65（2026-12-30）
+  - `distributionweight=0` の地面の飾り・動く飾りが自動で置かれる不具合を修正。地形に絵の無い地面の飾りも置かないように（[#884](https://github.com/teamhimeh/simutrans/pull/884)）
+  - pak に無い名前の動く飾りが、読み込むと別の物に化ける不具合を修正。消して一覧に出すように（[#885](https://github.com/teamhimeh/simutrans/pull/885)）
+- v64_3_1（2026-12-29）
+  - 8 向きの絵を持つ、正方形で 2 タイル以上の市内建築物が、新しく建つときに道のない側を向くことがある不具合を修正（[#881](https://github.com/teamhimeh/simutrans/pull/881)）
+  - pak に無い名前の地面の飾りが、読み込むと別の物に化ける不具合を修正（[#882](https://github.com/teamhimeh/simutrans/pull/882)）
+  - 滑走路・誘導路の読み込みでも `compat.tab` を使うように（[#883](https://github.com/teamhimeh/simutrans/pull/883)）
 - v64_3（2026-12-29、プレリリース）
   - 街の建物を向きのある画像で作っている場合、道のある側を向かないことがある不具合を修正（建て替え: [#856](https://github.com/teamhimeh/simutrans/pull/856)、[#858](https://github.com/teamhimeh/simutrans/pull/858)、斜めの隣にだけ道がある新築: [#859](https://github.com/teamhimeh/simutrans/pull/859)）。すでに建っている建物は、建て替わるまで向きが変わりません
 - v64_2（2026-12-23、プレリリース）

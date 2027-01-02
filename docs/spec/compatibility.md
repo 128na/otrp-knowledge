@@ -2,7 +2,7 @@
 
 > 関連する wiki: [OTRP-Home](https://github.com/teamhimeh/simutrans/wiki/OTRP-Home)、[編成反転機能-連結親子関係反転機能](https://github.com/teamhimeh/simutrans/wiki/%E7%B7%A8%E6%88%90%E5%8F%8D%E8%BB%A2%E6%A9%9F%E8%83%BD-%E9%80%A3%E7%B5%90%E8%A6%AA%E5%AD%90%E9%96%A2%E4%BF%82%E5%8F%8D%E8%BB%A2%E6%A9%9F%E8%83%BD-reverse-convoy---reverse-convoy-coupling)、[所要時間ベース旅客経路探索について](https://github.com/teamhimeh/simutrans/wiki/%E6%89%80%E8%A6%81%E6%99%82%E9%96%93%E3%83%99%E3%83%BC%E3%82%B9%E6%97%85%E5%AE%A2%E7%B5%8C%E8%B7%AF%E6%8E%A2%E7%B4%A2%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)、[OTRP-Releases-(v31‐v35)](https://github.com/teamhimeh/simutrans/wiki/OTRP-Releases-(v31%E2%80%90v35))
 
-本家（standard）のセーブデータ・pak・makeobj をどの版まで読めるか、OTRP のセーブを旧版形式で保存できるか、ネットワークゲームの互換性、配布バイナリの形態についての補足です。OTRP v64_1_1 の内容です。ゲームを動かしての確認はしていません。版ごとの主な変更の一覧は「リリースの早見表」を参照してください。
+本家（standard）のセーブデータ・pak・makeobj をどの版まで読めるか、OTRP のセーブを旧版形式で保存できるか、ネットワークゲームの互換性、配布バイナリの形態についての補足です。OTRP v64_1_1 の内容に、v65 で変わった所を反映しています。ゲームを動かしての確認はしていません。版ごとの主な変更の一覧は「リリースの早見表」を参照してください。
 
 <!-- 確かめた場所: PR とリリースノートの記述を v63_4 のソースと照合（2026-11-21）。v64 系の項は v64_1_1 のソース・リリースノート・wiki（2026-12-12 時点）で確認（2026-12-17）。今の動きだけに書き直すときに、配布物の名前などを v64_1_1 のソースで読み直した（2026-12-22）。 -->
 
@@ -29,7 +29,7 @@
 - 124.5・125.0 のセーブを OTRP で実際に読んで動くかは確かめていません（版の数字で断られないことまでしか見ていません）。本家 125.0.1 のセーブを実際に読んだ確認は、リリースノートの記述によります。
 - 本家 124.3.1 までの読み込みについて、v51 のリリースノートは「保存はできません。一部情報は互換性が無いため失われます」と書いています。
 - 124.3.1 の読み込みでは、仕様が変わった一部の変数はデータを破棄するか OTRP 用のデータに変換します。動作確認は、産業・市あり、列車走行中の 124.3.1 データで行われています。
-- 本家形式の 125.6 より新しいセーブデータと、OTRP の版が本体の版（v64_1_1 では 64）より新しいセーブデータは読み込まず、「互換性が無いため、ロードできません。」と表示します。
+- 本家形式の 125.6 より新しいセーブデータと、OTRP の版が本体の版（v65 では 65）より新しいセーブデータは読み込まず、「互換性が無いため、ロードできません。」と表示します。
 - 本家が保存した `settings.xml`（設定ファイル）は OTRP では読めず、起動時に削除されます。
 - Windows などではシステムフォントを読むので、`font` フォルダを無効にした Win11 でも起動できます（124.3.1 の環境のまま OTRP を起動できます）。指定のフォントが読めないときはシステムのフォント、それも無ければ内蔵フォントの順に試します。
 - 124.3.1 の既定の pakset インストール先（Windows は `C:\ProgramData\Simutrans`）の pakset も読めます。
@@ -93,8 +93,14 @@ wiki の OTRP-Home は「v54 以降は makeobj 60.9 の pak と Extended 用 pak
 OTRP のセーブは、保存時に選んで、少し前の版の形式で保存できます。
 
 - 戻せるのは v54 までです。v55 以降に追加された機能の情報は保存されません。
-- 選択肢は保存ウィンドウのコンボボックスにあります（上から「v64 (現在のバージョン)」、v63〜v54、最後に standard 用の「Readable by standard.」）。
-- v64 形式で保存したデータは、v63 以前の OTRP では読めません。v63 形式を選んで保存すれば、v63 以前でも読める形になります。v64 形式には次の変更が入ります。
+- 選択肢は保存ウィンドウのコンボボックスにあります（上から「v65 (現在のバージョン)」、v64〜v54、最後に standard 用の「Readable by standard.」）。
+- v65 形式で保存したデータは、v64 以前の OTRP では読めません。v64 形式を選んで保存すれば、v64 でも読める形になります。
+- v64 以前の形式で保存すると、次の物は保存されません。
+  - 1 マスの 3 つ目・4 つ目の路面軌道（[道路・線路のページ](/spec/way)）。隣のマスの軌道の、その軌道へ向かうつながりも保存されません。
+  - スケジュールの、積む量の重量の指定（[スケジュールのページ](/spec/schedule)）。
+  - 市役所の「撤去禁止」（[都市・産業のページ](/spec/city-industry-map)）。
+  - 自家用車の経路の設定と、走っている自家用車の目的地・経路（[同上](/spec/city-industry-map)）。
+- v64 形式で保存したデータは、v63 以前の OTRP では読めません。v63 形式を選んで保存すれば、v63 以前でも読める形になります。v64 で次の変更が入りました。
   - way ごとに 1 バイト（固定した分岐器画像の選択）。分岐器の画像を何も固定していなくても入ります（PR 本文）。
   - 貨物の種類の数が 1 バイトから 2 バイトに（駅の「貨物カテゴリごとの一覧」の個数、編成一覧・駅一覧のフィルター）。貨物種類の上限を 1023 に広げたためです。
   - 設定 `prohibit_too_new`（v63 以前のデータを読むときは既定の true）。
@@ -104,6 +110,8 @@ OTRP のセーブは、保存時に選んで、少し前の版の形式で保存
 - v55_6_1 以降の版では、自分より新しい版のセーブデータを開こうとすると、「互換性が無いため、ロードできません。」の警告が出て読み込まれません。新しい版の `settings.xml` はスキップされ、既定値で起動します。作者が linux SDL2 版で確認しています。
 
 wiki の OTRP-Home は「Readable by standard」だけで、v54 形式などでの保存は載っていません。
+
+<!-- v65 形式の追加は、v65 のタグの `get_OTRP_version()>=65` の分岐（`boden/grund.cc` の `rdwr`、`dataobj/schedule.cc`、`simcity.cc`、`dataobj/settings.cc`、`vehicle/simroadtraffic.cc`）と `gui/loadsave_frame.cc`（2027-01-02）。 -->
 
 <!-- 確かめた場所: コンボボックスは `gui/loadsave_frame.cc` と `ja.OTRP.tab` の「v%d (現在のバージョン)」、v64 形式の変更は v64_1_1 の `get_OTRP_version()>=64` の分岐（`weg.cc`、`simhalt.cc`、`convoi_frame.cc`、`halt_list_frame.cc`、`settings.cc`）、表示設定の保存先は `env_t::rdwr`・`simmain.cc`（2026-12-17）。PR #816 の本文。 -->
 
@@ -163,7 +171,9 @@ wiki「所要時間ベース旅客経路探索について」の「v55_10 以前
 
 ## 配布バイナリ
 
-配布物は、Windows 版（GDI・SDL3 の 2 種）、Linux 版、Mac 版です。ファイル名にはタグ名が付きます（`sim-mac-OTRPv64_1_1.app`、`sim-linux-OTRPv64_1_1`、`sim-WinGDI64-OTRPv64_1_1.exe`、`sim-WinSDL3-OTRPv64_1_1.exe` の形）。
+GitHub のリリースにある配布物は、Windows 版（GDI）、Linux 版、Mac 版です。ファイル名にはタグ名が付きます（`sim-WinGDI64-OTRPv65.exe.zip`、`sim-linux-OTRPv65.zip`、`sim-mac-OTRPv65.app.zip` の形）。
+
+- Windows 版は、v65 からライブラリが mingw64 から UCRT64 に変わりました。リリースノートは、Windows 10 以降は問題ないと思われるが、Windows 8.1 以前の利用者（とソースからビルドする人）は注意、と書いています。8.1 以前で動くかは確かめていません。
 
 - Mac 版は Apple Silicon（arm64）向けで、Intel Mac 向けのビルドはありません。
 - Mac 版は `.app` bundle 形式で、必要なライブラリ（SDL3・FreeType・libpng など）を中に同梱します。
@@ -171,12 +181,15 @@ wiki「所要時間ベース旅客経路探索について」の「v55_10 以前
 
 wiki の OTRP-Releases-(v31‐v35) の「Universal binary、Homebrew でのライブラリのインストールが必要」は古い記述です。OTRP-Home の Mac の項（xattr の手順）は 2026-12-12 に削除されました。理由は書かれていません（notarization 対応で不要になったと推測されます）。
 
-<!-- 確かめた場所: v64_1_1 の `.github/workflows/otrp-windows-64.yml`・`otrp-ubuntu.yml`・`otrp-macos.yml`、`.github/build-mac.sh`・`package-mac-app.sh`（2026-12-22）。wiki の OTRP-Home は 2026-12-17 の時点で Mac の項が無い。 -->
+<!-- 確かめた場所: v64_1_1 の `.github/workflows/otrp-windows-64.yml`・`otrp-ubuntu.yml`・`otrp-macos.yml`、`.github/build-mac.sh`・`package-mac-app.sh`（2026-12-22）。配布物の一覧は `gh release view`（v64_1_1〜v65）、UCRT64 は v65 のリリースノート（2027-01-02）。wiki の OTRP-Home は 2026-12-17 の時点で Mac の項が無い。 -->
 
 ## 変更履歴
 
 日付は、その版のリリース日です。
 
+- v65（2026-12-30）
+  - セーブデータが v65 形式に。v64 以前の版では読めません（[#820](https://github.com/teamhimeh/simutrans/pull/820)、[#827](https://github.com/teamhimeh/simutrans/pull/827)、[#831](https://github.com/teamhimeh/simutrans/pull/831)、[#840](https://github.com/teamhimeh/simutrans/pull/840)）
+  - Windows 版のライブラリを mingw64 から UCRT64 に（[#888](https://github.com/teamhimeh/simutrans/pull/888)）
 - v64_1（2026-12-04）
   - 建設ツールの `default_param` に `keep_height` を追加（[#826](https://github.com/teamhimeh/simutrans/pull/826)）
 - v64（2026-11-23）
